@@ -21,7 +21,7 @@
     dialogContent.innerHTML = `<div class="dialog-layout"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.alt)}"><div class="dialog-copy"><div class="section-kicker">${escapeHTML(p.tag)}</div><h2>${escapeHTML(p.name)}</h2><p>${escapeHTML(p.description)}</p><p><strong>${escapeHTML(p.price)}</strong></p><a class="button button-dark" href="https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">Enquire on WhatsApp <span>↗</span></a></div></div>`;
     dialog.showModal();
   }
-  filters.forEach(button => button.addEventListener('click', () => { activeFilter = button.dataset.filter; filters.forEach(b => b.classList.toggle('active', b === button)); renderProducts(); }));
+  filters.forEach(button => button.addEventListener('click', () => { activeFilter = button.dataset.filter; filters.forEach(b => { const selected = b === button; b.classList.toggle('active', selected); b.setAttribute('aria-pressed', String(selected)); }); renderProducts(); }));
   search?.addEventListener('input', renderProducts);
   grid?.addEventListener('click', event => { const button = event.target.closest('[data-product]'); if (button) openProduct(button.dataset.product); });
   document.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
