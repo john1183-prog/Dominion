@@ -69,6 +69,11 @@ test('mobile navigation opens and closes after choosing a section', async ({ pag
   await page.locator('#primary-nav').getByRole('link', { name: 'The menu' }).click();
   await expect(page).toHaveURL(/#food$/);
   await expect(page.getByRole('button', { name: 'Open navigation' })).toHaveAttribute('aria-expanded', 'false');
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await expect(page.locator('#primary-nav')).toHaveClass(/open/);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#primary-nav')).not.toHaveClass(/open/);
+  await expect(page.getByRole('button', { name: 'Open navigation' })).toBeFocused();
 });
 
 test('catering enquiry builds a WhatsApp message without submitting a payment', async ({ page }) => {
