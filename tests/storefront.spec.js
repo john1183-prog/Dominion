@@ -130,6 +130,19 @@ test('catering enquiry builds a WhatsApp message without submitting a payment', 
   await expect(popup).toHaveURL(/Playwright%20Test|Playwright\+Test/);
 });
 
+test('gallery photo viewer opens, describes the image and closes with Escape', async ({ page }) => {
+  await page.goto('/');
+  const trigger = page.getByRole('button', { name: 'View photo: Grilled food served for sharing' });
+  await trigger.click();
+  const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
+  await expect(viewer).toBeVisible();
+  await expect(viewer.locator('img')).toHaveAttribute('alt', 'Grilled food served for sharing');
+  await expect(viewer).toContainText('THE JOY OF A FULL TABLE');
+  await page.keyboard.press('Escape');
+  await expect(viewer).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+});
+
 test('scrolling reveals lower-page content for visitors', async ({ page }) => {
   await page.goto('/');
   const contact = page.locator('#contact .contact-left');
