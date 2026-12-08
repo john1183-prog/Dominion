@@ -66,7 +66,7 @@ test('product detail dialog supports quantity and notes before adding to basket'
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('heading', { name: 'Party jollof rice' })).toBeVisible();
-  await expect(dialog.getByLabel('Quantity')).toHaveValue('1');
+  await expect(dialog.getByRole('spinbutton', { name: 'Quantity' })).toHaveValue('1');
   await expect(dialog.getByLabel('Portion or preparation notes (optional)')).toBeVisible();
   await dialog.getByRole('button', { name: 'Close product details' }).click();
   await expect(dialog).not.toBeVisible();
@@ -75,7 +75,7 @@ test('product detail dialog supports quantity and notes before adding to basket'
 test('basket accumulates quantities, edits lines and builds a WhatsApp order enquiry', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'View Party jollof rice' }).click();
-  await page.getByLabel('Quantity').fill('2');
+  await page.getByRole('spinbutton', { name: 'Quantity' }).fill('2');
   await page.getByLabel('Portion or preparation notes (optional)').fill('Medium spice');
   await page.getByRole('button', { name: /add to basket/i }).click();
   await expect(page.locator('#basket-count')).toHaveText('2');
@@ -87,7 +87,7 @@ test('basket accumulates quantities, edits lines and builds a WhatsApp order enq
   await expect(page.locator('#basket-count')).toHaveText('0');
   await expect(page.getByRole('button', { name: /send order enquiry via whatsapp/i })).toBeDisabled();
   await page.getByRole('button', { name: 'View Party jollof rice' }).click();
-  await page.getByLabel('Quantity').fill('2');
+  await page.getByRole('spinbutton', { name: 'Quantity' }).fill('2');
   await page.getByRole('button', { name: /add to basket/i }).click();
   const popupPromise = page.waitForEvent('popup');
   await page.getByRole('button', { name: /send order enquiry via whatsapp/i }).click();
