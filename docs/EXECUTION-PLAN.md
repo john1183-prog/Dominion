@@ -13,7 +13,7 @@ Transform Dominion Tasty Global Services into a premium, commercially useful foo
 ## Locked decisions
 
 - Development and source control: GitHub repository above.
-- Existing business assets: available; audit and prioritise authentic approved assets.
+- Existing business assets: none found in the current repository tree; request and audit authentic approved assets before launch.
 - Ordering: hybrid. WhatsApp ordering from day one; architecture prepared for future checkout.
 - Engineering: semantic HTML, modern CSS, vanilla ES modules and structured JSON content by default. Add dependencies only where they earn their cost.
 - Verification: Playwright visual and workflow checks throughout implementation, not just at the end.
@@ -51,7 +51,7 @@ Creative concept: **The Art of Taste, The Beauty of Gathering.**
 - After each significant screen/interaction: run Playwright, capture screenshots and inspect at 375x812, 430x932, 768x1024, 1440x900 and 1920x1080.
 - Exercise real journeys: navigation, browse/filter/search, product details, variation/quantity, basket, WhatsApp order, catering enquiry, gallery, keyboard and reduced motion.
 - Check horizontal overflow, image failures, console errors, internal links, accessible names/focus, SEO metadata, image sizes and loading performance.
-- Full-page screenshot tests must scroll through the page first so IntersectionObserver reveals and native lazy-loaded images are actually exercised.
+- Full-page screenshot tests explicitly reveal animation targets and decode lazy images for deterministic captures; a separate interaction test verifies that scrolling triggers IntersectionObserver reveals.
 - Fix observed defects before expanding scope.
 - Final release: responsive QA, accessibility review, performance/SEO pass, deployment preview review, production smoke test and owner handover.
 
