@@ -56,6 +56,8 @@ for (const viewport of viewports) {
 test('menu category filters and search narrow the catalogue', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Meals', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Meals', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Everything' })).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#product-grid .product-card')).toHaveCount(3);
   await page.getByRole('button', { name: 'Sweet things' }).click();
   await expect(page.locator('#product-grid .product-card')).toHaveCount(2);
@@ -156,4 +158,21 @@ test('reduced motion preference disables reveal animation states', async ({ page
   await page.goto('/');
   const reveal = page.locator('.section-heading').first();
   await expect(reveal).toHaveClass(/visible/);
+});
+
+
+test('page metadata and key interactive controls expose accessible names and state', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Dominion Tasty/);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Dominion Tasty/);
+  await expect(page.getByRole('button', { name: 'Everything' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('dialog', { name: 'Photo viewer' })).toBeAttached();
+  await expect(page.locator('#product-dialog')).toHaveAttribute('aria-labelledby', 'product-dialog-title');
+  const imagesWithoutAlt = await page.locator('img:not([alt])').count();
+  expect(imagesWithoutAlt).toBe(0);
+  const duplicateIds = await page.evaluate(() => {
+    const ids = [...document.querySelectorAll('[id]')].map(el => el.id);
+    return ids.filter((id, index) => ids.indexOf(id) !== index);
+  });
+  expect(duplicateIds).toEqual([]);
 });
