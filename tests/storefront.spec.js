@@ -130,6 +130,14 @@ test('catering enquiry builds a WhatsApp message without submitting a payment', 
   await expect(popup).toHaveURL(/Playwright%20Test|Playwright\+Test/);
 });
 
+test('scrolling reveals lower-page content for visitors', async ({ page }) => {
+  await page.goto('/');
+  const contact = page.locator('#contact .contact-left');
+  await contact.scrollIntoViewIfNeeded();
+  await expect(contact).toHaveClass(/visible/);
+  await expect(contact).toHaveCSS('opacity', '1');
+});
+
 test('reduced motion preference disables reveal animation states', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
