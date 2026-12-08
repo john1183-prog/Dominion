@@ -92,9 +92,9 @@ test('basket accumulates quantities, edits lines and builds a WhatsApp order enq
   const popupPromise = page.waitForEvent('popup');
   await page.getByRole('button', { name: /send order enquiry via whatsapp/i }).click();
   const popup = await popupPromise;
-  await expect(popup).toHaveURL(new RegExp('wa\\.me/2349037815325'));
-  await expect(popup).toHaveURL(/Party%20jollof%20rice/);
-  await expect(popup).toHaveURL(/quantity%3A%202/);
+  await expect(popup).toHaveURL(/api\\.whatsapp\\.com\\/send\\/\\?phone=2349037815325/);
+  await expect(popup).toHaveURL(/Party(\\+|%20)jollof(\\+|%20)rice/);
+  await expect(popup).toHaveURL(/quantity%3A(\\+|%20)2/);
 });
 
 test('mobile navigation opens and closes after choosing a section', async ({ page }) => {
