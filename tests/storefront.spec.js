@@ -11,15 +11,17 @@ const viewports = [
 async function prepareFullPageScreenshot(page) {
   // Trigger scroll reveals and native lazy-loaded images before capturing the full page.
   await page.evaluate(async () => {
-    const step = Math.max(400, Math.floor(window.innerHeight * 0.8));
-    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
-      window.scrollTo(0, y);
-      await new Promise(resolve => setTimeout(resolve, 100));
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    const step = Math.max(300, Math.floor(window.innerHeight * 0.65));
+    for (let y = 0; y < root.scrollHeight; y += step) {
+      window.scrollTo({ top: y, behavior: 'instant' });
+      await new Promise(resolve => setTimeout(resolve, 180));
     }
-    await Promise.allSettled(
-      [...document.images].map(img => img.decode())
-    );
-    window.scrollTo(0, 0);
+    await Promise.allSettled([...document.images].map(img => img.decode()));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    root.style.scrollBehavior = previousScrollBehavior;
   });
   await page.waitForTimeout(300);
 }
