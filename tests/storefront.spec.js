@@ -66,12 +66,11 @@ test('product detail dialog supports quantity and notes before adding to basket'
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('heading', { name: 'Party jollof rice' })).toBeVisible();
-  await expect(dialog.getByRole('link', { name: /enquire on whatsapp/i }))
-    .toHaveAttribute('href', /wa\.me\/2349037815325/);
+  await expect(dialog.getByLabel('Quantity')).toHaveValue('1');
+  await expect(dialog.getByLabel('Portion or preparation notes (optional)')).toBeVisible();
   await dialog.getByRole('button', { name: 'Close product details' }).click();
   await expect(dialog).not.toBeVisible();
 });
-
 
 test('basket accumulates quantities, edits lines and builds a WhatsApp order enquiry', async ({ page }) => {
   await page.goto('/');
