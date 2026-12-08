@@ -63,7 +63,7 @@ test('product detail dialog opens, contains enquiry action and closes', async ({
 test('mobile navigation opens and closes after choosing a section', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
-  const toggle = page.getByRole('button', { name: 'Open navigation' });
+  const toggle = page.locator('.menu-toggle');
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await page.locator('#primary-nav').getByRole('link', { name: 'The menu' }).click();
