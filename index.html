@@ -21,7 +21,7 @@
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
       <a href="#food">The menu</a><a href="#services">What we do</a><a href="#story">Our story</a><a href="#gallery">Gallery</a>
-      <a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
+      <a class="basket-nav" href="#basket" aria-label="Your basket, 0 items">Basket <span id="basket-count">0</span></a><a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
     </nav>
   </header>
   <main id="main">
@@ -48,7 +48,12 @@
       <div class="section-heading"><div><div class="section-kicker">02 / SOMETHING DELICIOUS</div><h2>A table full<br>of <em>possibility.</em></h2></div><p>Find a new favourite, plan a spread or tell us what you're craving. There's always room for one more at the table.</p></div>
       <div class="menu-toolbar"><div class="filter-list" role="group" aria-label="Filter menu"><button class="filter-button active" data-filter="all">Everything</button><button class="filter-button" data-filter="meals">Meals</button><button class="filter-button" data-filter="small-chops">Small chops</button><button class="filter-button" data-filter="sweet">Sweet things</button></div><label class="search-box"><span class="sr-only">Search menu</span><input id="menu-search" type="search" placeholder="Find something..." autocomplete="off"><span>⌕</span></label></div>
       <div class="product-grid" id="product-grid" aria-live="polite"></div>
-      <p class="menu-footnote">Menu selections, portions and pricing are confirmed when you enquire. Seasonal availability may vary.</p>
+      <section class="basket-panel" id="basket" aria-labelledby="basket-title">
+<div class="basket-heading"><div><div class="section-kicker">YOUR TABLE, TAKING SHAPE</div><h3 id="basket-title">Your basket <span id="basket-count-label">(0)</span></h3></div><p>Build a list of what you would like. We will confirm portions, availability and pricing with you.</p></div>
+<div id="basket-items" class="basket-items"><p class="basket-empty">Your basket is waiting for its first good idea.</p></div>
+<div class="basket-footer"><p id="basket-status" aria-live="polite">No items added yet.</p><button class="button button-dark" id="send-order" type="button" disabled>Send order enquiry via WhatsApp <span>↗</span></button></div>
+<p class="basket-note">No prices or payment are collected here. The WhatsApp destination shown on this demo still needs business-owner confirmation.</p>
+</section><p class="menu-footnote">Menu selections, portions and pricing are confirmed when you enquire. Seasonal availability may vary.</p>
     </section>
     <section class="services-section" id="services">
       <div class="services-image"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1300&q=85" alt="Beautifully arranged dining table ready for a celebration" loading="lazy"><span class="photo-label">A REASON TO GATHER</span></div>
