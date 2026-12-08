@@ -60,7 +60,7 @@ test('menu category filters and search narrow the catalogue', async ({ page }) =
   await expect(page.locator('#product-grid')).toContainText('Celebration treats');
 });
 
-test('product detail dialog opens, contains enquiry action and closes', async ({ page }) => {
+test('product detail dialog supports quantity and notes before adding to basket', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'View Party jollof rice' }).click();
   const dialog = page.getByRole('dialog');
@@ -70,6 +70,32 @@ test('product detail dialog opens, contains enquiry action and closes', async ({
     .toHaveAttribute('href', /wa\.me\/2349037815325/);
   await dialog.getByRole('button', { name: 'Close product details' }).click();
   await expect(dialog).not.toBeVisible();
+});
+
+
+test('basket accumulates quantities, edits lines and builds a WhatsApp order enquiry', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'View Party jollof rice' }).click();
+  await page.getByLabel('Quantity').fill('2');
+  await page.getByLabel('Portion or preparation notes (optional)').fill('Medium spice');
+  await page.getByRole('button', { name: /add to basket/i }).click();
+  await expect(page.locator('#basket-count')).toHaveText('2');
+  await expect(page.locator('#basket-items')).toContainText('Party jollof rice');
+  await expect(page.locator('#basket-items')).toContainText('Medium spice');
+  await page.locator('#basket-items').getByRole('button', { name: 'Add one Party jollof rice' }).click();
+  await expect(page.locator('#basket-count')).toHaveText('3');
+  await page.locator('#basket-items').getByRole('button', { name: 'Remove Party jollof rice from basket' }).click();
+  await expect(page.locator('#basket-count')).toHaveText('0');
+  await expect(page.getByRole('button', { name: /send order enquiry via whatsapp/i })).toBeDisabled();
+  await page.getByRole('button', { name: 'View Party jollof rice' }).click();
+  await page.getByLabel('Quantity').fill('2');
+  await page.getByRole('button', { name: /add to basket/i }).click();
+  const popupPromise = page.waitForEvent('popup');
+  await page.getByRole('button', { name: /send order enquiry via whatsapp/i }).click();
+  const popup = await popupPromise;
+  await expect(popup).toHaveURL(/wa\\.me\\/2349037815325/);
+  await expect(popup).toHaveURL(/Party%20jollof%20rice/);
+  await expect(popup).toHaveURL(/quantity%3A%202/);
 });
 
 test('mobile navigation opens and closes after choosing a section', async ({ page }) => {
