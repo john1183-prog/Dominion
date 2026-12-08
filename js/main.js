@@ -74,6 +74,21 @@
     const product = products.find(p => p.id === event.target.dataset.productId);
     if (product) addToBasket(product, quantity, String(data.get('notes') || '').trim());
   });
+  const galleryDialog = document.querySelector('#gallery-dialog');
+  const galleryImage = document.querySelector('#gallery-dialog-image');
+  const galleryCaption = document.querySelector('#gallery-dialog-caption');
+  document.querySelector('.gallery-grid')?.addEventListener('click', event => {
+    const button = event.target.closest('.gallery-open');
+    if (!button || !galleryDialog || !galleryImage) return;
+    const image = button.querySelector('img');
+    if (!image) return;
+    galleryImage.src = image.currentSrc || image.src;
+    galleryImage.alt = image.alt;
+    galleryCaption.textContent = button.closest('figure')?.querySelector('figcaption')?.textContent || image.alt;
+    galleryDialog.showModal();
+  });
+  document.querySelector('.gallery-dialog-close')?.addEventListener('click', () => galleryDialog?.close());
+  galleryDialog?.addEventListener('click', event => { if (event.target === galleryDialog) galleryDialog.close(); });
   document.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
   dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   basketItems?.addEventListener('click', event => {
