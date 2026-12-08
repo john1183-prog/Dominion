@@ -8,6 +8,22 @@ const viewports = [
   { name: 'wide-1920', width: 1920, height: 1080 }
 ];
 
+async function prepareFullPageScreenshot(page) {
+  // Trigger scroll reveals and native lazy-loaded images before capturing the full page.
+  await page.evaluate(async () => {
+    const step = Math.max(400, Math.floor(window.innerHeight * 0.8));
+    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+      window.scrollTo(0, y);
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    await Promise.allSettled(
+      [...document.images].map(img => img.decode())
+    );
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(300);
+}
+
 test('core page renders and keeps the required brand opening', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
@@ -29,6 +45,7 @@ for (const viewport of viewports) {
     }));
     expect(dimensions.content, `Horizontal overflow at ${viewport.name}: ${JSON.stringify(dimensions)}`)
       .toBeLessThanOrEqual(dimensions.viewport + 1);
+    await prepareFullPageScreenshot(page);
     await page.screenshot({
       path: `test-results/screenshots/${viewport.name}.png`,
       fullPage: true,
