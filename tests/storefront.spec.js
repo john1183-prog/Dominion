@@ -1,0 +1,92 @@
+import { test, expect } from '@playwright/test';
+
+const viewports = [
+  { name: 'mobile-375', width: 375, height: 812 },
+  { name: 'mobile-430', width: 430, height: 932 },
+  { name: 'tablet-768', width: 768, height: 1024 },
+  { name: 'desktop-1440', width: 1440, height: 900 },
+  { name: 'wide-1920', width: 1920, height: 1080 }
+];
+
+test('core page renders and keeps the required brand opening', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page).toHaveTitle(/Dominion Tasty/i);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText("THERE'S A");
+  await expect(page.locator('#product-grid .product-card')).toHaveCount(6);
+  await expect(page.locator('#contact')).toBeVisible();
+});
+
+for (const viewport of viewports) {
+  test(`responsive baseline: ${viewport.name}`, async ({ page }) => {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('#product-grid .product-card').first()).toBeVisible();
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.content, `Horizontal overflow at ${viewport.name}: ${JSON.stringify(dimensions)}`)
+      .toBeLessThanOrEqual(dimensions.viewport + 1);
+    await page.screenshot({
+      path: `test-results/screenshots/${viewport.name}.png`,
+      fullPage: true,
+      animations: 'disabled'
+    });
+  });
+}
+
+test('menu category filters and search narrow the catalogue', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Meals', exact: true }).click();
+  await expect(page.locator('#product-grid .product-card')).toHaveCount(3);
+  await page.getByRole('button', { name: 'Sweet things' }).click();
+  await expect(page.locator('#product-grid .product-card')).toHaveCount(2);
+  await page.locator('#menu-search').fill('cake');
+  await expect(page.locator('#product-grid .product-card')).toHaveCount(1);
+  await expect(page.locator('#product-grid')).toContainText('Celebration treats');
+});
+
+test('product detail dialog opens, contains enquiry action and closes', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'View Party jollof rice' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Party jollof rice' })).toBeVisible();
+  await expect(dialog.getByRole('link', { name: /enquire on whatsapp/i }))
+    .toHaveAttribute('href', /wa\.me\/2349037815325/);
+  await dialog.getByRole('button', { name: 'Close product details' }).click();
+  await expect(dialog).not.toBeVisible();
+});
+
+test('mobile navigation opens and closes after choosing a section', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  const toggle = page.getByRole('button', { name: 'Open navigation' });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await page.locator('#primary-nav').getByRole('link', { name: 'The menu' }).click();
+  await expect(page).toHaveURL(/#food$/);
+  await expect(page.getByRole('button', { name: 'Open navigation' })).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('catering enquiry builds a WhatsApp message without submitting a payment', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#enquiry-form input[name="name"]').fill('Playwright Test');
+  await page.locator('#enquiry-form select[name="type"]').selectOption({ label: 'Event or wedding catering' });
+  await page.locator('#enquiry-form input[name="guests"]').fill('80');
+  await page.locator('#enquiry-form textarea[name="message"]').fill('Test event enquiry');
+  const popupPromise = page.waitForEvent('popup');
+  await page.getByRole('button', { name: /send via whatsapp/i }).click();
+  const popup = await popupPromise;
+  await expect(popup).toHaveURL(/wa\.me\/2349037815325/);
+  await expect(popup).toHaveURL(/Playwright%20Test|Playwright\+Test/);
+});
+
+test('reduced motion preference disables reveal animation states', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const reveal = page.locator('.section-heading').first();
+  await expect(reveal).toHaveClass(/visible/);
+});
