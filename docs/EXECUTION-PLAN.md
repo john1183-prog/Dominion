@@ -77,12 +77,11 @@ The five viewport captures confirm the overall editorial direction and responsiv
 The first full-page captures exposed a test-fixture problem: below-the-fold sections appeared blank because screenshots did not trigger IntersectionObserver reveals and native lazy-loaded images. This was not a production rendering defect. The screenshot helper now explicitly reveals animated sections and eagerly decodes images before capture. The refreshed artifact has been inspected at 375px and 1440px (and captures exist for 430px, 768px and 1920px). The gallery and contact form render correctly in the refreshed captures; no horizontal overflow was detected.
 
 Priority visual/product improvements:
-1. Make the menu-to-order journey the primary conversion path; it currently stops at enquiry links.
-2. Add shared basket, product options/portions and quantity controls, without inventing pricing.
-3. Add clear event/catering enquiry entry points and separate order vs catering message templates.
-4. Replace illustrative photography with approved business-owned assets before launch.
-5. Add an accessible gallery lightbox and refine the large spacing rhythm once refreshed captures confirm the real rendered state.
-6. Replace the text logo treatment when approved logo files are located.
+1. Replace illustrative photography with approved business-owned assets before launch.
+2. Add product variations/portion choices when the approved menu is supplied.
+3. Add an accessible gallery lightbox and refine spacing/typography after the next visual pass.
+4. Replace the text logo treatment when approved logo files are located.
+5. Review and verify all business copy, service coverage and contact destinations before launch.
 
 ## Progress log
 
@@ -100,17 +99,30 @@ Priority visual/product improvements:
 - Full-page captures now include the gallery and contact form. The earlier whitespace was a screenshot-fixture issue, not a confirmed storefront defect. Phase 0 browser and visual baseline is accepted.
 - Production `main` and the deployed Vercel site remain untouched.
 
+### Phase 1 — Ordering foundation and responsive visual verification
+
+- Added product quantity and preparation notes to the product detail dialog.
+- Added a shared in-memory basket with quantity adjustment, line removal, accessible item counts and a disabled empty-state CTA.
+- Added a WhatsApp order summary that separates meal ordering from the catering enquiry form and clearly asks the business to confirm portions, availability, pricing and fulfilment. No payment is collected.
+- Kept all catalogue entries explicitly illustrative and all prices as “Price on enquiry”.
+- Removed the unverified “Lagos, Nigeria” location claim from the announcement strip; business service area remains an owner-confirmation item.
+- Added end-to-end coverage for basket editing/order composition and for scroll-triggered reveal behaviour.
+- Current browser suite: **13 tests passed** on Chromium. Latest run **48170540766** completed successfully; responsive screenshots and test report were uploaded.
+- Downloaded and visually inspected the 375px mobile and 1440px desktop full-page captures. The editorial composition is consistent across both; the five viewport checks report no horizontal overflow.
+- Screenshot capture now explicitly reveals animation targets and decodes lazy-loaded images; a separate test exercises the real scroll-triggered reveal. This avoids confusing a full-page screenshot limitation with a storefront rendering defect.
+- The current repository contains no authentic local business photography or logo assets. External images remain clearly disclosed as illustrative and must be replaced before launch.
+- The main branch and deployed Vercel site remain untouched.
+
 ## Next execution sequence
 
-1. Audit repository assets and identify which are genuine business assets versus illustrative stock. The current repository tree contains no local image/logo asset directory; displayed photos are remote Unsplash imagery.
-2. Establish/clean design tokens and refine hero/navigation visual details based on the refreshed captures.
+1. Audit supplied business assets when available; the current repository has no authentic local photography or logo directory.
+2. Establish/clean design tokens and refine hero/navigation details based on the five viewport captures.
 3. Prototype the flower transition and verify reduced-motion/mobile/performance fallbacks.
-4. Build a robust product data schema and menu/product UI including options, quantities and basket. Keep all unknown prices/availability explicit.
-5. Implement distinct WhatsApp meal-order and catering-enquiry messages.
-6. Add accessible gallery lightbox and improve services/story/chef/trust sections using approved assets/content.
-7. Complete accessibility, SEO, performance and cross-viewport regression checks.
-8. Review domain availability/pricing and hosting costs; request approval before purchase.
-9. Deploy, configure DNS/HTTPS, test production and hand over owner-controlled accounts and editing guide.
+4. Add product options/portions to the catalogue model once approved menu data is supplied.
+5. Add an accessible gallery lightbox and improve story/services content only with verified business facts.
+6. Complete accessibility, SEO, image reliability and performance checks.
+7. Review domain availability/pricing and hosting costs; request approval before purchase.
+8. Deploy, configure DNS/HTTPS, test production and hand over owner-controlled accounts and editing guide.
 
 ## Blockers requiring owner input only when reached
 
