@@ -85,7 +85,7 @@ test('catering enquiry builds a WhatsApp message without submitting a payment', 
   const popupPromise = page.waitForEvent('popup');
   await page.getByRole('button', { name: /send via whatsapp/i }).click();
   const popup = await popupPromise;
-  await expect(popup).toHaveURL(/wa\.me\/2349037815325/);
+  await expect(popup).toHaveURL(/api\\.whatsapp\\.com\\/send\\/\\?phone=2349037815325/);
   await expect(popup).toHaveURL(/Playwright%20Test|Playwright\+Test/);
 });
 
