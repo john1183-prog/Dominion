@@ -30,7 +30,7 @@
   const nav = document.querySelector('.primary-nav');
   menuToggle?.addEventListener('click', () => { const open = menuToggle.getAttribute('aria-expanded') !== 'true'; menuToggle.setAttribute('aria-expanded', String(open)); menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation'); nav.classList.toggle('open', open); });
   nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { nav.classList.remove('open'); menuToggle?.setAttribute('aria-expanded', 'false'); menuToggle?.setAttribute('aria-label', 'Open navigation'); }));
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') { nav?.classList.remove('open'); menuToggle?.setAttribute('aria-expanded', 'false'); menuToggle?.setAttribute('aria-label', 'Open navigation'); } });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav?.classList.contains('open')) { nav.classList.remove('open'); menuToggle?.setAttribute('aria-expanded', 'false'); menuToggle?.setAttribute('aria-label', 'Open navigation'); menuToggle?.focus(); } });
   document.querySelector('#enquiry-form')?.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
