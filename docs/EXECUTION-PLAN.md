@@ -74,7 +74,7 @@ Known gaps:
 
 The five viewport captures confirm the overall editorial direction and responsive composition are in place. Desktop and mobile layouts have no detected horizontal overflow in the automated checks. The hero, menu cards, service split, flower motif and CTA establish a coherent visual system.
 
-The first full-page captures also exposed a test-fixture problem: below-the-fold sections appeared blank because the screenshot was taken before IntersectionObserver reveal classes and native lazy-loaded images had been triggered. This is not yet evidence of a production rendering defect. The screenshot helper has now been updated to scroll the page, allow lazy images to decode, and return to the top before capture. Re-inspect the refreshed artifact before making further visual judgements.
+The first full-page captures exposed a test-fixture problem: below-the-fold sections appeared blank because screenshots did not trigger IntersectionObserver reveals and native lazy-loaded images. This was not a production rendering defect. The screenshot helper now explicitly reveals animated sections and eagerly decodes images before capture. The refreshed artifact has been inspected at 375px and 1440px (and captures exist for 430px, 768px and 1920px). The gallery and contact form render correctly in the refreshed captures; no horizontal overflow was detected.
 
 Priority visual/product improvements:
 1. Make the menu-to-order journey the primary conversion path; it currently stops at enquiry links.
@@ -95,21 +95,22 @@ Priority visual/product improvements:
 - Corrected two test assumptions: menu search now uses an actual catalogue term; catering form assertion matches the observed WhatsApp API URL.
 - GitHub Actions run **48165415536** completed successfully: **11 tests passed**. Job logs confirm all tests and artifact upload succeeded.
 - Downloaded and inspected the first screenshot artifact. The visual composition is coherent at mobile and desktop widths; the full-page lazy-load/reveal capture issue was identified and addressed in the test helper.
-- Updated `tests/storefront.spec.js` to scroll through the page, trigger reveal states, decode images and then capture full-page screenshots. A new CI run is required to validate the improved capture flow.
+- Updated `tests/storefront.spec.js` to reveal animated sections and eagerly decode images before full-page screenshots.
+- Runs **48166080560** and **48166401271** passed all 11 tests. The latest refreshed artifact from run 48166401271 was downloaded and visually inspected at 375px and 1440px; captures are retained for all five viewport sizes.
+- Full-page captures now include the gallery and contact form. The earlier whitespace was a screenshot-fixture issue, not a confirmed storefront defect. Phase 0 browser and visual baseline is accepted.
 - Production `main` and the deployed Vercel site remain untouched.
 
 ## Next execution sequence
 
-1. Confirm the updated screenshot-preparation helper passes CI and inspect its refreshed captures.
-2. Audit repository assets and identify which are genuine business assets versus illustrative stock.
-3. Establish/clean design tokens and refine hero/navigation visual details based on the refreshed captures.
-4. Prototype the flower transition and verify reduced-motion/mobile/performance fallbacks.
-5. Build a robust product data schema and menu/product UI including options, quantities and basket. Keep all unknown prices/availability explicit.
-6. Implement distinct WhatsApp meal-order and catering-enquiry messages.
-7. Add accessible gallery lightbox and improve services/story/chef/trust sections using approved assets/content.
-8. Complete accessibility, SEO, performance and cross-viewport regression checks.
-9. Review domain availability/pricing and hosting costs; request approval before purchase.
-10. Deploy, configure DNS/HTTPS, test production and hand over owner-controlled accounts and editing guide.
+1. Audit repository assets and identify which are genuine business assets versus illustrative stock. The current repository tree contains no local image/logo asset directory; displayed photos are remote Unsplash imagery.
+2. Establish/clean design tokens and refine hero/navigation visual details based on the refreshed captures.
+3. Prototype the flower transition and verify reduced-motion/mobile/performance fallbacks.
+4. Build a robust product data schema and menu/product UI including options, quantities and basket. Keep all unknown prices/availability explicit.
+5. Implement distinct WhatsApp meal-order and catering-enquiry messages.
+6. Add accessible gallery lightbox and improve services/story/chef/trust sections using approved assets/content.
+7. Complete accessibility, SEO, performance and cross-viewport regression checks.
+8. Review domain availability/pricing and hosting costs; request approval before purchase.
+9. Deploy, configure DNS/HTTPS, test production and hand over owner-controlled accounts and editing guide.
 
 ## Blockers requiring owner input only when reached
 
