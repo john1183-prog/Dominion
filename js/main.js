@@ -21,7 +21,7 @@
     dialogContent.innerHTML = `<div class="dialog-layout"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.alt)}"><div class="dialog-copy"><div class="section-kicker">${escapeHTML(p.tag)}</div><h2>${escapeHTML(p.name)}</h2><p>${escapeHTML(p.description)}</p><p><strong>${escapeHTML(p.price)}</strong></p><a class="button button-dark" href="https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">Enquire on WhatsApp <span>↗</span></a></div></div>`;
     dialog.showModal();
   }
-  filters.forEach(button => button.addEventListener('click', () => { activeFilter = button.dataset.filter; filters.forEach(b => b.classList.toggle('active', b === button)); renderProducts(); }));
+  filters.forEach(button => button.addEventListener('click', () => { activeFilter = button.dataset.filter; filters.forEach(b => { const selected = b === button; b.classList.toggle('active', selected); b.setAttribute('aria-pressed', String(selected)); }); renderProducts(); }));
   search?.addEventListener('input', renderProducts);
   grid?.addEventListener('click', event => { const button = event.target.closest('[data-product]'); if (button) openProduct(button.dataset.product); });
   document.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
@@ -29,13 +29,41 @@
   const menuToggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.primary-nav');
   menuToggle?.addEventListener('click', () => { const open = menuToggle.getAttribute('aria-expanded') !== 'true'; menuToggle.setAttribute('aria-expanded', String(open)); menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation'); nav.classList.toggle('open', open); });
-  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { nav.classList.remove('open'); menuToggle?.setAttribute('aria-expanded', 'false'); }));
+  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { nav.classList.remove('open'); menuToggle?.setAttribute('aria-expanded', 'false'); menuToggle?.setAttribute('aria-label', 'Open navigation'); }));
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav?.classList.contains('open')) { nav.classList.remove('open'); menuToggle?.setAttribute('aria-expanded', 'false'); menuToggle?.setAttribute('aria-label', 'Open navigation'); menuToggle?.focus(); } });
   document.querySelector('#enquiry-form')?.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const lines = ['Hello Dominion Tasty, I would like to make an enquiry.', `Name: ${data.get('name')}`, `Enquiry: ${data.get('type')}`, data.get('date') ? `Date: ${data.get('date')}` : '', data.get('guests') ? `Guest count: ${data.get('guests')}` : '', data.get('message') ? `Details: ${data.get('message')}` : ''].filter(Boolean);
     window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
   });
+
+  // Native dialog gallery viewer, keyboard accessible and dismissible with Escape.
+  const galleryDialog = document.querySelector('#gallery-dialog');
+  const galleryImage = document.querySelector('#gallery-dialog-image');
+  const galleryCaption = document.querySelector('#gallery-dialog-caption');
+  document.querySelectorAll('.gallery-grid figure').forEach(figure => {
+    const image = figure.querySelector('img');
+    const caption = figure.querySelector('figcaption');
+    if (!image) return;
+    figure.tabIndex = 0;
+    figure.setAttribute('role', 'button');
+    figure.setAttribute('aria-label', 'View image: ' + (caption?.textContent?.trim() || image.alt));
+    const show = () => {
+      if (!galleryDialog || !galleryImage) return;
+      galleryImage.src = image.currentSrc || image.src;
+      galleryImage.alt = image.alt;
+      if (galleryCaption) galleryCaption.textContent = caption?.textContent?.trim() || image.alt;
+      galleryDialog.showModal();
+    };
+    figure.addEventListener('click', show);
+    figure.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); show(); }
+    });
+  });
+  document.querySelector('.gallery-dialog-close')?.addEventListener('click', () => galleryDialog?.close());
+  galleryDialog?.addEventListener('click', event => { if (event.target === galleryDialog) galleryDialog.close(); });
+
   const year = document.querySelector('#year'); if (year) year.textContent = new Date().getFullYear();
   const revealTargets = document.querySelectorAll('.section-kicker, .section-heading, .product-card, .service-row, .gallery-grid figure, .contact-left, .enquiry-form');
   revealTargets.forEach(el => el.classList.add('reveal'));
