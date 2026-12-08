@@ -43,7 +43,7 @@ test('menu category filters and search narrow the catalogue', async ({ page }) =
   await expect(page.locator('#product-grid .product-card')).toHaveCount(3);
   await page.getByRole('button', { name: 'Sweet things' }).click();
   await expect(page.locator('#product-grid .product-card')).toHaveCount(2);
-  await page.locator('#menu-search').fill('cake');
+  await page.locator('#menu-search').fill('celebration');
   await expect(page.locator('#product-grid .product-card')).toHaveCount(1);
   await expect(page.locator('#product-grid')).toContainText('Celebration treats');
 });
