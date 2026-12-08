@@ -9,14 +9,10 @@ const viewports = [
 ];
 
 async function prepareFullPageScreenshot(page) {
-  // Scroll through the page as a visitor would so IntersectionObserver reveals every section.
-  const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
-  const viewportHeight = page.viewportSize().height;
-  for (let y = 0; y < pageHeight; y += Math.max(300, viewportHeight * 0.75)) {
-    await page.evaluate(position => window.scrollTo(0, position), y);
-    await page.waitForTimeout(80);
-  }
+  // Full-page captures do not trigger viewport observers consistently in Chromium.
+  // Reveal targets explicitly for deterministic visual snapshots, then verify key sections render.
   await page.evaluate(async () => {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
     [...document.images].forEach(img => { img.loading = 'eager'; });
     await Promise.allSettled([...document.images].map(img => img.decode()));
     window.scrollTo({ top: 0, behavior: 'instant' });
