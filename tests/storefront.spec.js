@@ -9,19 +9,12 @@ const viewports = [
 ];
 
 async function prepareFullPageScreenshot(page) {
-  // Trigger scroll reveals and native lazy-loaded images before capturing the full page.
+  // Reveal all animated sections and eagerly load images for deterministic full-page captures.
   await page.evaluate(async () => {
-    const root = document.documentElement;
-    const previousScrollBehavior = root.style.scrollBehavior;
-    root.style.scrollBehavior = 'auto';
-    const step = Math.max(300, Math.floor(window.innerHeight * 0.65));
-    for (let y = 0; y < root.scrollHeight; y += step) {
-      window.scrollTo({ top: y, behavior: 'instant' });
-      await new Promise(resolve => setTimeout(resolve, 180));
-    }
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    [...document.images].forEach(img => { img.loading = 'eager'; });
     await Promise.allSettled([...document.images].map(img => img.decode()));
     window.scrollTo({ top: 0, behavior: 'instant' });
-    root.style.scrollBehavior = previousScrollBehavior;
   });
   await page.waitForTimeout(300);
 }
