@@ -51,6 +51,7 @@ Creative concept: **The Art of Taste, The Beauty of Gathering.**
 - After each significant screen/interaction: run Playwright, capture screenshots and inspect at 375x812, 430x932, 768x1024, 1440x900 and 1920x1080.
 - Exercise real journeys: navigation, browse/filter/search, product details, variation/quantity, basket, WhatsApp order, catering enquiry, gallery, keyboard and reduced motion.
 - Check horizontal overflow, image failures, console errors, internal links, accessible names/focus, SEO metadata, image sizes and loading performance.
+- Full-page screenshot tests must scroll through the page first so IntersectionObserver reveals and native lazy-loaded images are actually exercised.
 - Fix observed defects before expanding scope.
 - Final release: responsive QA, accessibility review, performance/SEO pass, deployment preview review, production smoke test and owner handover.
 
@@ -67,38 +68,48 @@ Known gaps:
 - Gallery has no lightbox yet.
 - Brand logo appears to be a text/mark treatment; confirm actual logo assets.
 - Chef identity, testimonials and numerical trust claims are not verified.
-- Need verify footer, all asset paths, external image reliability, SEO, and current deployed Vercel reference.
 - No custom domain purchase or production launch authorised yet.
+
+### Visual audit of captured baseline
+
+The five viewport captures confirm the overall editorial direction and responsive composition are in place. Desktop and mobile layouts have no detected horizontal overflow in the automated checks. The hero, menu cards, service split, flower motif and CTA establish a coherent visual system.
+
+The first full-page captures also exposed a test-fixture problem: below-the-fold sections appeared blank because the screenshot was taken before IntersectionObserver reveal classes and native lazy-loaded images had been triggered. This is not yet evidence of a production rendering defect. The screenshot helper has now been updated to scroll the page, allow lazy images to decode, and return to the top before capture. Re-inspect the refreshed artifact before making further visual judgements.
+
+Priority visual/product improvements:
+1. Make the menu-to-order journey the primary conversion path; it currently stops at enquiry links.
+2. Add shared basket, product options/portions and quantity controls, without inventing pricing.
+3. Add clear event/catering enquiry entry points and separate order vs catering message templates.
+4. Replace illustrative photography with approved business-owned assets before launch.
+5. Add an accessible gallery lightbox and refine the large spacing rhythm once refreshed captures confirm the real rendered state.
+6. Replace the text logo treatment when approved logo files are located.
 
 ## Progress log
 
-### Phase 0 — Browser verification baseline (in progress)
+### Phase 0 — Browser verification baseline
 
 - Added pinned Playwright dev dependency and config.
-- Added browser tests for core page, five viewport screenshots/overflow, menu filtering/search, product detail dialog, mobile navigation, catering enquiry and reduced-motion.
+- Added tests for core page, five viewport screenshots/overflow, menu filtering/search, product detail dialog, mobile navigation, catering enquiry and reduced-motion.
 - Added GitHub Actions Chromium workflow and artifact upload.
 - Improved mobile navigation: accessible label resets when closed; Escape closes menu and restores focus.
-- CI first passed environment setup and ran 11 tests: 9 passed, 2 failed.
-  - Menu search assertion used `cake`, which does not occur in the actual illustrative product name/description. Updated to `celebration`.
-  - Catering form opens `api.whatsapp.com/send/?phone=...`, not `wa.me`; updated assertion to match observed URL.
-- Latest test-only fixes are on this branch. Re-run CI and resolve any remaining failures before accepting the baseline.
-- Screenshots/artifacts from the first run are retained in GitHub Actions run 48164906700. The CI artifact is available from that run.
-- The browser suite has not yet been confirmed green.
-- Do not claim manual visual review until screenshots have actually been inspected.
+- Corrected two test assumptions: menu search now uses an actual catalogue term; catering form assertion matches the observed WhatsApp API URL.
+- GitHub Actions run **48165415536** completed successfully: **11 tests passed**. Job logs confirm all tests and artifact upload succeeded.
+- Downloaded and inspected the first screenshot artifact. The visual composition is coherent at mobile and desktop widths; the full-page lazy-load/reveal capture issue was identified and addressed in the test helper.
+- Updated `tests/storefront.spec.js` to scroll through the page, trigger reveal states, decode images and then capture full-page screenshots. A new CI run is required to validate the improved capture flow.
+- Production `main` and the deployed Vercel site remain untouched.
 
 ## Next execution sequence
 
-1. Re-run and get Phase 0 Playwright checks green; inspect the screenshot artifact.
-2. Record a concise visual audit of existing screens and prioritize changes by conversion impact.
-3. Audit all current assets and identify which are genuine business assets versus illustrative stock.
-4. Establish design tokens and implement the hero/navigation visual refinement.
-5. Prototype the flower transition and verify reduced-motion/mobile/performance fallbacks.
-6. Build a robust product data schema and menu/product UI including options, quantities and basket. Keep all unknown prices/availability explicit.
-7. Implement distinct WhatsApp meal-order and catering-enquiry messages.
-8. Add accessible gallery lightbox and improve services/story/chef/trust sections using approved assets/content.
-9. Complete accessibility, SEO, performance and cross-viewport regression checks.
-10. Review domain availability/pricing and hosting costs; request approval before purchase.
-11. Deploy, configure DNS/HTTPS, test production and hand over owner-controlled accounts and editing guide.
+1. Confirm the updated screenshot-preparation helper passes CI and inspect its refreshed captures.
+2. Audit repository assets and identify which are genuine business assets versus illustrative stock.
+3. Establish/clean design tokens and refine hero/navigation visual details based on the refreshed captures.
+4. Prototype the flower transition and verify reduced-motion/mobile/performance fallbacks.
+5. Build a robust product data schema and menu/product UI including options, quantities and basket. Keep all unknown prices/availability explicit.
+6. Implement distinct WhatsApp meal-order and catering-enquiry messages.
+7. Add accessible gallery lightbox and improve services/story/chef/trust sections using approved assets/content.
+8. Complete accessibility, SEO, performance and cross-viewport regression checks.
+9. Review domain availability/pricing and hosting costs; request approval before purchase.
+10. Deploy, configure DNS/HTTPS, test production and hand over owner-controlled accounts and editing guide.
 
 ## Blockers requiring owner input only when reached
 
