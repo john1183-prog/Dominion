@@ -119,7 +119,7 @@ Priority visual/product improvements:
 2. Establish/clean design tokens and refine hero/navigation details based on the five viewport captures.
 3. Prototype the flower transition and verify reduced-motion/mobile/performance fallbacks.
 4. Add product options/portions to the catalogue model once approved menu data is supplied.
-5. Add an accessible gallery lightbox and improve story/services content only with verified business facts.
+5. Improve story/services content only with verified business facts.
 6. Complete accessibility, SEO, image reliability and performance checks.
 7. Review domain availability/pricing and hosting costs; request approval before purchase.
 8. Deploy, configure DNS/HTTPS, test production and hand over owner-controlled accounts and editing guide.
