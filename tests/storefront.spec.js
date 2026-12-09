@@ -166,7 +166,7 @@ test('page metadata and key interactive controls expose accessible names and sta
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Dominion Tasty/);
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Dominion Tasty/);
   await expect(page.getByRole('button', { name: 'Everything' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('dialog', { name: 'Photo viewer' })).toBeAttached();
+  await expect(page.locator('#gallery-dialog')).toHaveAttribute('aria-label', 'Photo viewer');
   await expect(page.locator('#product-dialog')).toHaveAttribute('aria-labelledby', 'product-dialog-title');
   const imagesWithoutAlt = await page.locator('img:not([alt])').count();
   expect(imagesWithoutAlt).toBe(0);
