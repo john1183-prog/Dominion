@@ -17,7 +17,7 @@ Then visit `http://localhost:8000`.
 - `index.html` - page structure and content
 - `css/styles.css` - responsive visual system and layout
 - `js/products.js` - starter menu catalogue data
-- `js/main.js` - menu filtering, product details, mobile navigation and WhatsApp enquiry flow
+- `js/main.js` - menu filtering, product details, mobile navigation, basket and WhatsApp enquiry flow
 
 ## Before launch: business details to confirm
 
@@ -33,13 +33,24 @@ Then visit `http://localhost:8000`.
 
 This first version uses a WhatsApp-first enquiry flow. Product enquiries and the catering form open WhatsApp with a prefilled message. It does not collect payment or claim to place a confirmed order. Online checkout can be added once the payment provider, fulfilment process and order management are selected.
 
-## Completion work log
-
-- 2026-12-08: Owner approved continued completion work. Authentic food and event photography will be supplied separately; current images remain temporary visual placeholders.
-- 2026-12-08: Refinement work is being carried out on an isolated branch before production deployment.
-- 2026-12-08: Synchronised menu filter pressed states, polished gallery dialog controls, and restored keyboard focus when dismissing mobile navigation.
-- Approval covers development work. Domain registration, paid hosting and other purchases still require a confirmed domain/provider and cost before any transaction.
-
 ## Deployment
 
 The folder can be deployed as a static site to GitHub Pages, Vercel, Netlify or another static host. No build command is needed; the publish directory is the project root.
+
+
+## Current ordering experience
+
+- Customers can browse the illustrative catalogue, add items to a temporary basket, adjust quantities and include preparation notes.
+- The basket creates a WhatsApp order enquiry. Dominion Tasty confirms availability, portions, prices, delivery or collection and payment instructions directly with the customer.
+- The basket is held in the current browser page only. It is not an order reservation and is cleared when the page is refreshed or closed.
+- No online payment is processed or collected by this website.
+
+## Verification
+
+- Playwright browser tests cover the main page, five viewport widths, menu filtering/search, product details, basket interactions, WhatsApp enquiry composition, mobile navigation, gallery dialog, reduced motion, metadata and basic accessibility checks.
+- GitHub Actions runs the browser suite for pull requests and uploads reports/screenshots.
+- Automated checks are a baseline, not a substitute for final manual device checks and owner approval of contact details and business content.
+
+## Temporary content
+
+Catalogue descriptions, product names and stock photographs are placeholders pending the owner's approved menu and image assets. They must not be represented as a definitive menu or portfolio.

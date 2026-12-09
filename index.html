@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f3e9">
-  <meta name="description" content="Dominion Tasty Global Services creates memorable food experiences, from everyday meals to beautiful celebrations and catered events.">
+  <meta name="description" content="Discover food, small chops, sweet treats and catering enquiries from Dominion Tasty Global Services. Food for the moments that matter.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dominion Tasty Global Services">
   <meta property="og:title" content="Dominion Tasty | Food for the moments that matter">
-  <meta property="og:description" content="Thoughtful food, generous plates and catering for moments worth gathering for.">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:description" content="Discover food, small chops, sweet treats and catering enquiries from Dominion Tasty Global Services.">
+  <meta name="twitter:card" content="summary">
   <title>Dominion Tasty | Food for the moments that matter</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,13 +20,13 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="announcement"><span>GOOD FOOD. BEAUTIFUL MOMENTS.</span><span>LAGOS, NIGERIA <i aria-hidden="true">✳</i></span></div>
+  <div class="announcement"><span>GOOD FOOD. BEAUTIFUL MOMENTS.</span><span>MADE FOR GATHERING <i aria-hidden="true">✳</i></span></div>
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="Dominion Tasty home"><span class="brand-mark">D<span>✳</span></span><span class="brand-name">DOMINION <b>TASTY</b><small>GLOBAL SERVICES</small></span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
       <a href="#food">The menu</a><a href="#services">What we do</a><a href="#story">Our story</a><a href="#gallery">Gallery</a>
-      <a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
+      <a class="basket-nav" href="#basket" aria-label="Your basket, 0 items">Basket <span id="basket-count">0</span></a><a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
     </nav>
   </header>
   <main id="main">
@@ -52,7 +53,12 @@
       <div class="section-heading"><div><div class="section-kicker">02 / SOMETHING DELICIOUS</div><h2>A table full<br>of <em>possibility.</em></h2></div><p>Find a new favourite, plan a spread or tell us what you're craving. There's always room for one more at the table.</p></div>
       <div class="menu-toolbar"><div class="filter-list" role="group" aria-label="Filter menu"><button class="filter-button active" data-filter="all" aria-pressed="true">Everything</button><button class="filter-button" data-filter="meals" aria-pressed="false">Meals</button><button class="filter-button" data-filter="small-chops" aria-pressed="false">Small chops</button><button class="filter-button" data-filter="sweet" aria-pressed="false">Sweet things</button></div><label class="search-box"><span class="sr-only">Search menu</span><input id="menu-search" type="search" placeholder="Find something..." autocomplete="off"><span>⌕</span></label></div>
       <div class="product-grid" id="product-grid" aria-live="polite"></div>
-      <p class="menu-footnote">Menu selections, portions and pricing are confirmed when you enquire. Seasonal availability may vary.</p>
+      <section class="basket-panel" id="basket" aria-labelledby="basket-title">
+<div class="basket-heading"><div><div class="section-kicker">YOUR TABLE, TAKING SHAPE</div><h3 id="basket-title">Your basket <span id="basket-count-label">(0)</span></h3></div><p>Build a list of what you would like. We will confirm portions, availability and pricing with you.</p></div>
+<div id="basket-items" class="basket-items"><p class="basket-empty">Your basket is waiting for its first good idea.</p></div>
+<div class="basket-footer"><p id="basket-status" aria-live="polite">No items added yet.</p><button class="button button-dark" id="send-order" type="button" disabled>Send order enquiry via WhatsApp <span>↗</span></button></div>
+<p class="basket-note">No prices or payment are collected here. The WhatsApp destination shown on this demo still needs business-owner confirmation.</p>
+</section><p class="menu-footnote">Catalogue names and photos are illustrative placeholders until Dominion Tasty’s approved menu and photographs are supplied. Confirm selections, portions, availability and pricing by WhatsApp.</p>
     </section>
     <section class="services-section" id="services">
       <div class="services-image"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1300&q=85" alt="Beautifully arranged dining table ready for a celebration" loading="lazy"><span class="photo-label">A REASON TO GATHER</span></div>
@@ -67,16 +73,20 @@
     <section class="flower-break section-pad" aria-label="A moment to make room for something beautiful"><div class="flower-art" aria-hidden="true"><span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span><span class="petal p4"></span><span class="petal p5"></span><span class="flower-core"></span><span class="flower-stem"></span></div><p class="flower-quote">A little care changes <em>everything.</em></p><span class="flower-caption">THE BEAUTY IS IN THE DETAILS · ✳</span></section>
     <section class="gallery-section section-pad" id="gallery">
       <div class="section-heading"><div><div class="section-kicker">04 / A FEAST FOR THE EYES</div><h2>Made to be<br><em>remembered.</em></h2></div><p>A glimpse of the tables, flavours and happy occasions that inspire what we do.</p></div>
-      <div class="gallery-grid"><figure class="gallery-large"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1300&q=85" alt="Grilled food served for sharing" loading="lazy"><figcaption>THE JOY OF A FULL TABLE</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85" alt="A delicate dessert with fresh fruit" loading="lazy"><figcaption>A SWEET FINISH</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85" alt="Warm restaurant dining atmosphere" loading="lazy"><figcaption>ROOM FOR EVERYONE</figcaption></figure></div>
+      <div class="gallery-grid"><figure class="gallery-large"><button class="gallery-open" type="button" aria-label="View photo: Grilled food served for sharing"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1300&q=85" alt="Grilled food served for sharing" loading="lazy"></button><figcaption>THE JOY OF A FULL TABLE</figcaption></figure><figure><button class="gallery-open" type="button" aria-label="View photo: A delicate dessert with fresh fruit"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85" alt="A delicate dessert with fresh fruit" loading="lazy"></button><figcaption>A SWEET FINISH</figcaption></figure><figure><button class="gallery-open" type="button" aria-label="View photo: Warm restaurant dining atmosphere"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85" alt="Warm restaurant dining atmosphere" loading="lazy"></button><figcaption>ROOM FOR EVERYONE</figcaption></figure></div>
+      <dialog class="gallery-dialog" id="gallery-dialog" aria-label="Photo viewer">
+        <button class="gallery-dialog-close" type="button" aria-label="Close photo viewer">×</button>
+        <img id="gallery-dialog-image" alt="">
+        <p id="gallery-dialog-caption"></p>
+      </dialog>
       <p class="gallery-disclaimer">Photography is illustrative during the initial build and will be replaced with Dominion Tasty's own approved food and event photography.</p>
-      <dialog class="gallery-dialog" id="gallery-dialog" aria-label="Gallery image"><button class="gallery-dialog-close" type="button" aria-label="Close gallery image">×</button><img id="gallery-dialog-image" alt=""><p id="gallery-dialog-caption"></p></dialog>
     </section>
     <section class="cta-band"><div class="cta-flower" aria-hidden="true">✳</div><div class="section-kicker">05 / YOUR TABLE IS WAITING</div><h2>Let's make something<br><em>worth gathering for.</em></h2><p>Tell us what you're hungry for, or what you're celebrating. We'll take it from there.</p><a class="button button-cream" href="#contact">Start a conversation <span>↗</span></a></section>
     <section class="contact-section section-pad" id="contact"><div class="contact-left"><div class="section-kicker">06 / COME ON, LET'S TALK</div><h2>Good things<br>start with <em>hello.</em></h2><p>For menu enquiries, orders and event catering, send us a note. We'd love to hear what you're planning.</p><div class="contact-links"><a href="https://wa.me/2349037815325" target="_blank" rel="noopener">WhatsApp <span>↗</span></a><a href="mailto:dominiontastyglobalservices@gmail.com">Email <span>↗</span></a><a href="https://www.instagram.com/dominion_tastyglobalservices/" target="_blank" rel="noopener">Instagram <span>↗</span></a></div></div>
-      <form class="enquiry-form" id="enquiry-form"><div class="form-heading">A FEW DETAILS, PLEASE <span>✳</span></div><label>Your name<input name="name" required placeholder="How should we call you?"></label><label>What can we help with?<select name="type" required><option value="" disabled selected>Choose an enquiry</option><option>Food order</option><option>Event or wedding catering</option><option>Corporate or group catering</option><option>Something else</option></select></label><div class="form-row"><label>Event date <span class="optional">(if applicable)</span><input name="date" type="date"></label><label>Guest count <span class="optional">(if applicable)</span><input name="guests" type="number" min="1" placeholder="e.g. 50"></label></div><label>Tell us a little more<textarea name="message" rows="3" placeholder="What do you have in mind?"></textarea></label><button class="button button-dark" type="submit">Send via WhatsApp <span>↗</span></button><p class="form-note">This opens WhatsApp with your message ready to send. No payment is taken on this website.</p></form>
+      <form class="enquiry-form" id="enquiry-form"><div class="form-heading">A FEW DETAILS, PLEASE <span>✳</span></div><label>Your name<input name="name" required placeholder="How should we call you?"></label><label>What can we help with?<select name="type" required><option value="" disabled selected>Choose an enquiry</option><option>Food order</option><option>Event or wedding catering</option><option>Corporate or group catering</option><option>Something else</option></select></label><div class="form-row"><label>Event date <span class="optional">(if applicable)</span><input name="date" type="date"></label><label>Guest count <span class="optional">(if applicable)</span><input name="guests" type="number" min="1" placeholder="e.g. 50"></label></div><label>Tell us a little more<textarea name="message" rows="3" placeholder="What do you have in mind?"></textarea></label><button class="button button-dark" type="submit">Send via WhatsApp <span>↗</span></button><p class="form-note">This opens WhatsApp with your message ready to send. The team confirms availability, pricing, fulfilment and payment instructions directly. No payment is taken on this website.</p></form>
     </section>
   </main>
-  <footer class="site-footer"><a class="brand brand-footer" href="#top"><span class="brand-mark">D<span>✳</span></span><span class="brand-name">DOMINION <b>TASTY</b><small>GLOBAL SERVICES</small></span></a><p>Food for the moments that matter.</p><div class="footer-bottom"><span>© <span id="year"></span> Dominion Tasty Global Services</span><a href="#top">BACK TO THE TOP ↑</a><span>LAGOS · NIGERIA</span></div></footer>
-  <dialog class="product-dialog" id="product-dialog"><button class="dialog-close" aria-label="Close product details">×</button><div id="dialog-content"></div></dialog>
+  <footer class="site-footer"><a class="brand brand-footer" href="#top"><span class="brand-mark">D<span>✳</span></span><span class="brand-name">DOMINION <b>TASTY</b><small>GLOBAL SERVICES</small></span></a><p>Food for the moments that matter.</p><div class="footer-bottom"><span>© <span id="year"></span> Dominion Tasty Global Services</span><a href="#top">BACK TO THE TOP ↑</a><span>MADE FOR GATHERING</span></div></footer>
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title"><button class="dialog-close" aria-label="Close product details">×</button><div id="dialog-content"></div></dialog>
 </body>
 </html>

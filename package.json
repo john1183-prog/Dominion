@@ -1,0 +1,13 @@
+{
+  "name": "dominion-tasty",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dominion Tasty static storefront",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}
