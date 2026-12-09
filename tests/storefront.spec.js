@@ -153,6 +153,17 @@ test('scrolling reveals lower-page content for visitors', async ({ page }) => {
   await expect(contact).toHaveCSS('opacity', '1');
 });
 
+test('decorative flower stem sits behind the petals and centre', async ({ page }) => {
+  await page.goto('/');
+  const stemLayer = Number(await page.locator('.flower-stem').evaluate(el => getComputedStyle(el).zIndex));
+  const petalLayers = await page.locator('.petal').evaluateAll(els => els.map(el => Number(getComputedStyle(el).zIndex)));
+  const centreLayer = Number(await page.locator('.flower-core').evaluate(el => getComputedStyle(el).zIndex));
+
+  expect(petalLayers.length).toBeGreaterThan(0);
+  expect(stemLayer).toBeLessThan(Math.min(...petalLayers));
+  expect(centreLayer).toBeGreaterThan(Math.max(...petalLayers));
+});
+
 test('reduced motion preference disables reveal animation states', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
