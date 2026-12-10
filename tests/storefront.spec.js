@@ -28,7 +28,7 @@ test('core page renders and keeps the required brand opening', async ({ page }) 
   await page.goto('/');
   await expect(page).toHaveTitle(/Dominion Tasty/i);
   await expect(page.getByRole('heading', { level: 1 })).toContainText("THERE'S A");
-  await expect(page.locator('#product-grid .product-card')).toHaveCount(6);
+  await expect(page.locator('#product-grid .product-card')).toHaveCount(7);
   await expect(page.locator('#contact')).toBeVisible();
 });
 
@@ -58,7 +58,7 @@ test('menu category filters and search narrow the catalogue', async ({ page }) =
   await page.getByRole('button', { name: 'Meals', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Meals', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Everything' })).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.locator('#product-grid .product-card')).toHaveCount(3);
+  await expect(page.locator('#product-grid .product-card')).toHaveCount(4);
   await page.getByRole('button', { name: 'Bakery', exact: true }).click();
   await expect(page.locator('#product-grid .product-card')).toHaveCount(2);
   await page.locator('#menu-search').fill('rolls');
@@ -130,6 +130,15 @@ test('catering enquiry builds a WhatsApp message without submitting a payment', 
   const popup = await popupPromise;
   await expect(popup).toHaveURL(/api\.whatsapp\.com\/send\/\?phone=2349037815325/);
   await expect(popup).toHaveURL(/Playwright%20Test|Playwright\+Test/);
+});
+
+test('all menu and gallery photos load without broken image references', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#gallery').scrollIntoViewIfNeeded();
+  const broken = await page.locator('img').evaluateAll(images => images.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src')));
+  expect(broken).toEqual([]);
+  await expect(page.locator('#product-grid .product-card')).toHaveCount(7);
+  await expect(page.locator('#gallery .gallery-open')).toHaveCount(12);
 });
 
 test('gallery photo viewer opens, describes the image and closes with Escape', async ({ page }) => {
