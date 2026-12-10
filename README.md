@@ -22,7 +22,7 @@ Then visit `http://localhost:8000`.
 ## Before launch: business details to confirm
 
 1. Confirm the WhatsApp number currently shown in the site (`+234 903 781 5325`) and the correct WhatsApp destination.
-2. Replace illustrative stock photography with Dominion Tasty-owned or approved images. The gallery currently says this explicitly.
+2. Eleven selected Dominion Tasty photos are optimized as local WebP assets in `assets/` and used across the hero, menu, services and gallery.
 3. Replace starter menu concepts in `js/products.js` with the real menu, descriptions, portion sizes, prices and availability. No prices or customer metrics have been invented.
 4. Confirm service area, delivery/collection arrangements, lead times and event enquiry process.
 5. Confirm email and Instagram links in the contact section.
@@ -53,4 +53,4 @@ The folder can be deployed as a static site to GitHub Pages, Vercel, Netlify or 
 
 ## Temporary content
 
-Catalogue descriptions, product names and stock photographs are placeholders pending the owner's approved menu and image assets. They must not be represented as a definitive menu or portfolio.
+The supplied food, bakery, team and catering photographs are now used on the site. Starter catalogue names and descriptions remain provisional until the owner confirms the complete menu, portions, prices and availability. Do not represent the current catalogue as a definitive price list.
