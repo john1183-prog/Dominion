@@ -22,7 +22,7 @@ Then visit `http://localhost:8000`.
 ## Before launch: business details to confirm
 
 1. Confirm the WhatsApp number currently shown in the site (`+234 903 781 5325`) and the correct WhatsApp destination.
-2. Twelve supplied Dominion Tasty photos are optimized as local WebP assets in `assets/` and used across the hero, menu, services and gallery. The gallery currently says this explicitly.
+2. Seven selected Dominion Tasty photos are optimized as local WebP assets in `assets/` and used across the hero, menu, services and gallery. The gallery currently says this explicitly.
 3. Replace starter menu concepts in `js/products.js` with the real menu, descriptions, portion sizes, prices and availability. No prices or customer metrics have been invented.
 4. Confirm service area, delivery/collection arrangements, lead times and event enquiry process.
 5. Confirm email and Instagram links in the contact section.
