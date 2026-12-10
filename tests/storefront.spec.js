@@ -99,7 +99,7 @@ test('basket accumulates quantities, edits lines and builds a WhatsApp order enq
   await page.getByRole('button', { name: /send order enquiry via whatsapp/i }).click();
   const popup = await popupPromise;
   expect(popup.url()).toContain('api.whatsapp.com/send/?phone=2349037815325');
-  expect(popup.url()).toContain('Party+jollof+rice');
+  expect(popup.url()).toContain('Jollof+rice+%26+chicken');
   expect(popup.url()).toContain('quantity%3A+2');
 });
 
