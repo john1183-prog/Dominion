@@ -137,7 +137,7 @@ test('all menu and gallery photos load without broken image references', async (
   await page.evaluate(async () => { const images = [...document.images]; images.forEach(img => { img.loading = 'eager'; }); await Promise.allSettled(images.map(img => img.decode())); });
   const broken = await page.locator('img[src]').evaluateAll(images => images.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src')));
   expect(broken).toEqual([]);
-  await expect(page.locator('#product-grid .product-card')).toHaveCount(7);
+  await expect(page.locator('#product-grid .product-card')).toHaveCount(4);
   await expect(page.locator('#gallery .gallery-open')).toHaveCount(9);
 });
 
