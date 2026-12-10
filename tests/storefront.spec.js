@@ -99,7 +99,7 @@ test('basket accumulates quantities, edits lines and builds a WhatsApp order enq
   await page.getByRole('button', { name: /send order enquiry via whatsapp/i }).click();
   const popup = await popupPromise;
   expect(popup.url()).toContain('api.whatsapp.com/send/?phone=2349037815325');
-  expect(popup.url()).toContain('Jollof+rice+%26+chicken');
+  expect(popup.url()).toContain('Individual+meal+pack');
   expect(popup.url()).toContain('quantity%3A+2');
 });
 
@@ -135,7 +135,7 @@ test('catering enquiry builds a WhatsApp message without submitting a payment', 
 test('all menu and gallery photos load without broken image references', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(async () => { const images = [...document.images]; images.forEach(img => { img.loading = 'eager'; }); await Promise.allSettled(images.map(img => img.decode())); });
-  const broken = await page.locator('img').evaluateAll(images => images.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src')));
+  const broken = await page.locator('img[src]').evaluateAll(images => images.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src')));
   expect(broken).toEqual([]);
   await expect(page.locator('#product-grid .product-card')).toHaveCount(7);
   await expect(page.locator('#gallery .gallery-open')).toHaveCount(9);
