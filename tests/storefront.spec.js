@@ -59,7 +59,7 @@ test('menu category filters and search narrow the catalogue', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Meals', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Everything' })).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#product-grid .product-card')).toHaveCount(3);
-  await page.getByRole('button', { name: 'Bakery' }).click();
+  await page.getByRole('button', { name: 'Bakery', exact: true }).click();
   await expect(page.locator('#product-grid .product-card')).toHaveCount(2);
   await page.locator('#menu-search').fill('rolls');
   await expect(page.locator('#product-grid .product-card')).toHaveCount(1);
