@@ -28,7 +28,7 @@ test('core page renders and keeps the required brand opening', async ({ page }) 
   await page.goto('/');
   await expect(page).toHaveTitle(/Dominion Tasty/i);
   await expect(page.getByRole('heading', { level: 1 })).toContainText("THERE'S A");
-  await expect(page.locator('#product-grid .product-card')).toHaveCount(6);
+  await expect(page.locator('#product-grid .product-card')).toHaveCount(4);
   await expect(page.locator('#contact')).toBeVisible();
 });
 
@@ -58,20 +58,20 @@ test('menu category filters and search narrow the catalogue', async ({ page }) =
   await page.getByRole('button', { name: 'Meals', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Meals', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Everything' })).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.locator('#product-grid .product-card')).toHaveCount(3);
+  await expect(page.locator('#product-grid .product-card')).toHaveCount(1);
   await page.getByRole('button', { name: 'Bakery', exact: true }).click();
   await expect(page.locator('#product-grid .product-card')).toHaveCount(2);
   await page.locator('#menu-search').fill('rolls');
   await expect(page.locator('#product-grid .product-card')).toHaveCount(1);
-  await expect(page.locator('#product-grid')).toContainText('Freshly baked rolls');
+  await expect(page.locator('#product-grid')).toContainText('Fresh bread rolls');
 });
 
 test('product detail dialog supports quantity and notes before adding to basket', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'View Jollof rice & chicken' }).click();
+  await page.getByRole('button', { name: 'View Individual meal pack' }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('heading', { name: 'Jollof rice & chicken' })).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Individual meal pack' })).toBeVisible();
   await expect(dialog.getByRole('spinbutton', { name: 'Quantity' })).toHaveValue('1');
   await expect(dialog.getByLabel('Portion or preparation notes (optional)')).toBeVisible();
   await dialog.getByRole('button', { name: 'Close product details' }).click();
@@ -80,26 +80,26 @@ test('product detail dialog supports quantity and notes before adding to basket'
 
 test('basket accumulates quantities, edits lines and builds a WhatsApp order enquiry', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'View Jollof rice & chicken' }).click();
+  await page.getByRole('button', { name: 'View Individual meal pack' }).click();
   await page.getByRole('spinbutton', { name: 'Quantity' }).fill('2');
   await page.getByLabel('Portion or preparation notes (optional)').fill('Medium spice');
   await page.getByRole('button', { name: /add to basket/i }).click();
   await expect(page.locator('#basket-count')).toHaveText('2');
-  await expect(page.locator('#basket-items')).toContainText('Jollof rice & chicken');
+  await expect(page.locator('#basket-items')).toContainText('Individual meal pack');
   await expect(page.locator('#basket-items')).toContainText('Medium spice');
-  await page.locator('#basket-items').getByRole('button', { name: 'Add one Jollof rice & chicken' }).click();
+  await page.locator('#basket-items').getByRole('button', { name: 'Add one Individual meal pack' }).click();
   await expect(page.locator('#basket-count')).toHaveText('3');
-  await page.locator('#basket-items').getByRole('button', { name: 'Remove Jollof rice & chicken from basket' }).click();
+  await page.locator('#basket-items').getByRole('button', { name: 'Remove Individual meal pack from basket' }).click();
   await expect(page.locator('#basket-count')).toHaveText('0');
   await expect(page.getByRole('button', { name: /send order enquiry via whatsapp/i })).toBeDisabled();
-  await page.getByRole('button', { name: 'View Jollof rice & chicken' }).click();
+  await page.getByRole('button', { name: 'View Individual meal pack' }).click();
   await page.getByRole('spinbutton', { name: 'Quantity' }).fill('2');
   await page.getByRole('button', { name: /add to basket/i }).click();
   const popupPromise = page.waitForEvent('popup');
   await page.getByRole('button', { name: /send order enquiry via whatsapp/i }).click();
   const popup = await popupPromise;
   expect(popup.url()).toContain('api.whatsapp.com/send/?phone=2349037815325');
-  expect(popup.url()).toContain('Jollof+rice+%26+chicken');
+  expect(popup.url()).toContain('Individual+meal+pack');
   expect(popup.url()).toContain('quantity%3A+2');
 });
 
@@ -132,13 +132,22 @@ test('catering enquiry builds a WhatsApp message without submitting a payment', 
   await expect(popup).toHaveURL(/Playwright%20Test|Playwright\+Test/);
 });
 
+test('all menu and gallery photos load without broken image references', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(async () => { const images = [...document.images]; images.forEach(img => { img.loading = 'eager'; }); await Promise.allSettled(images.map(img => img.decode())); });
+  const broken = await page.locator('img[src]').evaluateAll(images => images.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src')));
+  expect(broken).toEqual([]);
+  await expect(page.locator('#product-grid .product-card')).toHaveCount(4);
+  await expect(page.locator('#gallery .gallery-open')).toHaveCount(9);
+});
+
 test('gallery photo viewer opens, describes the image and closes with Escape', async ({ page }) => {
   await page.goto('/');
-  const trigger = page.getByRole('button', { name: 'View photo: Dominion Tasty team member presenting a tray of food' });
+  const trigger = page.getByRole('button', { name: 'View photo: Dominion Tasty team member presenting prepared food' });
   await trigger.click();
   const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
   await expect(viewer).toBeVisible();
-  await expect(viewer.locator('img')).toHaveAttribute('alt', 'A Dominion Tasty team member presenting a tray of food');
+  await expect(viewer.locator('img')).toHaveAttribute('alt', 'Dominion Tasty team member holding a tray of prepared food');
   await expect(viewer).toContainText('THE PEOPLE BEHIND THE PLATES');
   await page.keyboard.press('Escape');
   await expect(viewer).not.toBeVisible();
