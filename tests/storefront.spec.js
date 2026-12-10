@@ -63,15 +63,15 @@ test('menu category filters and search narrow the catalogue', async ({ page }) =
   await expect(page.locator('#product-grid .product-card')).toHaveCount(2);
   await page.locator('#menu-search').fill('rolls');
   await expect(page.locator('#product-grid .product-card')).toHaveCount(1);
-  await expect(page.locator('#product-grid')).toContainText('Freshly baked rolls');
+  await expect(page.locator('#product-grid')).toContainText('Fresh bread rolls');
 });
 
 test('product detail dialog supports quantity and notes before adding to basket', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'View Jollof rice & chicken' }).click();
+  await page.getByRole('button', { name: 'View Jollof rice with chicken' }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('heading', { name: 'Jollof rice & chicken' })).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Jollof rice with chicken' })).toBeVisible();
   await expect(dialog.getByRole('spinbutton', { name: 'Quantity' })).toHaveValue('1');
   await expect(dialog.getByLabel('Portion or preparation notes (optional)')).toBeVisible();
   await dialog.getByRole('button', { name: 'Close product details' }).click();
@@ -80,19 +80,19 @@ test('product detail dialog supports quantity and notes before adding to basket'
 
 test('basket accumulates quantities, edits lines and builds a WhatsApp order enquiry', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'View Jollof rice & chicken' }).click();
+  await page.getByRole('button', { name: 'View Jollof rice with chicken' }).click();
   await page.getByRole('spinbutton', { name: 'Quantity' }).fill('2');
   await page.getByLabel('Portion or preparation notes (optional)').fill('Medium spice');
   await page.getByRole('button', { name: /add to basket/i }).click();
   await expect(page.locator('#basket-count')).toHaveText('2');
-  await expect(page.locator('#basket-items')).toContainText('Jollof rice & chicken');
+  await expect(page.locator('#basket-items')).toContainText('Jollof rice with chicken');
   await expect(page.locator('#basket-items')).toContainText('Medium spice');
-  await page.locator('#basket-items').getByRole('button', { name: 'Add one Jollof rice & chicken' }).click();
+  await page.locator('#basket-items').getByRole('button', { name: 'Add one Jollof rice with chicken' }).click();
   await expect(page.locator('#basket-count')).toHaveText('3');
-  await page.locator('#basket-items').getByRole('button', { name: 'Remove Jollof rice & chicken from basket' }).click();
+  await page.locator('#basket-items').getByRole('button', { name: 'Remove Jollof rice with chicken from basket' }).click();
   await expect(page.locator('#basket-count')).toHaveText('0');
   await expect(page.getByRole('button', { name: /send order enquiry via whatsapp/i })).toBeDisabled();
-  await page.getByRole('button', { name: 'View Jollof rice & chicken' }).click();
+  await page.getByRole('button', { name: 'View Jollof rice with chicken' }).click();
   await page.getByRole('spinbutton', { name: 'Quantity' }).fill('2');
   await page.getByRole('button', { name: /add to basket/i }).click();
   const popupPromise = page.waitForEvent('popup');
@@ -134,7 +134,7 @@ test('catering enquiry builds a WhatsApp message without submitting a payment', 
 
 test('all menu and gallery photos load without broken image references', async ({ page }) => {
   await page.goto('/');
-  await page.locator('#gallery').scrollIntoViewIfNeeded();
+  await page.evaluate(async () => { const images = [...document.images]; images.forEach(img => { img.loading = 'eager'; }); await Promise.allSettled(images.map(img => img.decode())); });
   const broken = await page.locator('img').evaluateAll(images => images.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src')));
   expect(broken).toEqual([]);
   await expect(page.locator('#product-grid .product-card')).toHaveCount(7);
@@ -143,11 +143,11 @@ test('all menu and gallery photos load without broken image references', async (
 
 test('gallery photo viewer opens, describes the image and closes with Escape', async ({ page }) => {
   await page.goto('/');
-  const trigger = page.getByRole('button', { name: 'View photo: Dominion Tasty team member presenting a tray of food' });
+  const trigger = page.getByRole('button', { name: 'View photo: Dominion Tasty team member presenting prepared food' });
   await trigger.click();
   const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
   await expect(viewer).toBeVisible();
-  await expect(viewer.locator('img')).toHaveAttribute('alt', 'A Dominion Tasty team member presenting a tray of food');
+  await expect(viewer.locator('img')).toHaveAttribute('alt', 'Dominion Tasty team member holding a tray of prepared food');
   await expect(viewer).toContainText('THE PEOPLE BEHIND THE PLATES');
   await page.keyboard.press('Escape');
   await expect(viewer).not.toBeVisible();
