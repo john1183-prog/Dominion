@@ -27,7 +27,7 @@
 
   function renderGallery() {
     if (!galleryGrid) return;
-    galleryGrid.innerHTML = galleryPhotos.map(photo => `<figure><button class="gallery-open" type="button" aria-label="View photo: ${escapeHTML(photo.title)}"><img src="${escapeHTML(photo.image)}" alt="${escapeHTML(photo.alt)}" loading="lazy" decoding="async"></button><figcaption>${escapeHTML(photo.title.toUpperCase())}</figcaption></figure>`).join('');
+    galleryGrid.innerHTML = galleryPhotos.map(photo => `<figure><button class="gallery-open" type="button" aria-label="View photo: ${escapeHTML(photo.title)}" data-full="${escapeHTML(photo.fullImage || photo.image)}"><img src="${escapeHTML(photo.image)}" alt="${escapeHTML(photo.alt)}" loading="lazy" decoding="async"></button><figcaption>${escapeHTML(photo.title.toUpperCase())}</figcaption></figure>`).join('');
   }
 
   function renderBasket() {
@@ -60,7 +60,7 @@
 
   function openProduct(id) {
     const p = products.find(item => item.id === id); if (!p) return;
-    dialogContent.innerHTML = `<div class="dialog-layout"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.alt)}"><div class="dialog-copy"><div class="section-kicker">${escapeHTML(p.tag)}</div><h2 id="product-dialog-title">${escapeHTML(p.name)}</h2><p>${escapeHTML(p.description)}</p><p><strong>${escapeHTML(p.price)}</strong></p><form class="add-to-basket-form" id="add-to-basket-form" data-product-id="${escapeHTML(p.id)}"><label for="product-quantity">Quantity</label><div class="quantity-input-wrap"><button type="button" data-step="-1" aria-label="Decrease quantity">−</button><input id="product-quantity" name="quantity" type="number" min="1" max="99" value="1" required><button type="button" data-step="1" aria-label="Increase quantity">+</button></div><label for="product-notes">Portion or preparation notes <span>(optional)</span></label><textarea id="product-notes" name="notes" rows="2" maxlength="240" placeholder="e.g. preferred portion, spice level, dietary request"></textarea><p class="price-disclaimer">We'll confirm available portions and pricing before you commit.</p><button class="button button-dark" type="submit">Add to basket <span>＋</span></button></form></div></div>`;
+    dialogContent.innerHTML = `<div class="dialog-layout"><img src="${escapeHTML(p.fullImage || p.image)}" alt="${escapeHTML(p.alt)}"><div class="dialog-copy"><div class="section-kicker">${escapeHTML(p.tag)}</div><h2 id="product-dialog-title">${escapeHTML(p.name)}</h2><p>${escapeHTML(p.description)}</p><p><strong>${escapeHTML(p.price)}</strong></p><form class="add-to-basket-form" id="add-to-basket-form" data-product-id="${escapeHTML(p.id)}"><label for="product-quantity">Quantity</label><div class="quantity-input-wrap"><button type="button" data-step="-1" aria-label="Decrease quantity">−</button><input id="product-quantity" name="quantity" type="number" min="1" max="99" value="1" required><button type="button" data-step="1" aria-label="Increase quantity">+</button></div><label for="product-notes">Portion or preparation notes <span>(optional)</span></label><textarea id="product-notes" name="notes" rows="2" maxlength="240" placeholder="e.g. preferred portion, spice level, dietary request"></textarea><p class="price-disclaimer">We'll confirm available portions and pricing before you commit.</p><button class="button button-dark" type="submit">Add to basket <span>＋</span></button></form></div></div>`;
     dialog.showModal();
   }
 
@@ -89,7 +89,7 @@
     if (!button || !galleryDialog || !galleryImage) return;
     const image = button.querySelector('img');
     if (!image) return;
-    galleryImage.src = image.currentSrc || image.src;
+    galleryImage.src = button.dataset.full || image.currentSrc || image.src;
     galleryImage.alt = image.alt;
     galleryCaption.textContent = button.closest('figure')?.querySelector('figcaption')?.textContent || image.alt;
     galleryDialog.showModal();
