@@ -82,7 +82,7 @@
 .product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:46px 24px}
 .product-card{animation:catalogue-enter .55s both;animation-delay:calc(var(--card-index,0)*45ms)}
 .product-image{height:clamp(230px,25vw,360px);border:1px solid #e5dfd2;position:relative;background:#eee9df}
-.product-image img{padding:0;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.product-image img{padding:9px;object-fit:contain;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .product-card:hover .product-image img{transform:scale(1.045)}
 .product-tag{left:14px;top:14px;background:var(--paper);color:var(--green);font-size:8px;letter-spacing:.14em}
 .product-image-mark{position:absolute;right:13px;bottom:13px;width:34px;height:34px;display:grid;place-items:center;background:var(--paper);color:var(--green);border-radius:50%;font-size:16px;opacity:0;transform:translateY(5px);transition:opacity .25s,transform .25s}
