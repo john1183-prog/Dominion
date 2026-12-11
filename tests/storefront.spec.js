@@ -27,7 +27,7 @@ test('catalogue homepage renders the brand opening and all 12 selections without
   await expect(page.locator('#product-grid .product-card')).toHaveCount(12);
   await expect(page.locator('.product-price')).toHaveCount(0);
   await expect(page.locator('#basket')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Catalogue' })).toHaveAttribute('href', '#food');
+  await expect(page.getByRole('link', { name: 'Catalogue', exact: true })).toHaveAttribute('href', '#food');
   await expect(page.locator('#contact')).toBeVisible();
 });
 
