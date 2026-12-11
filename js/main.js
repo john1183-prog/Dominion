@@ -1,5 +1,7 @@
 (() => {
   const products = window.DOMINION_PRODUCTS || [];
+  const galleryPhotos = window.DOMINION_GALLERY || [];
+  const galleryGrid = document.querySelector('#gallery-grid');
   const grid = document.querySelector('#product-grid');
   const search = document.querySelector('#menu-search');
   const filters = [...document.querySelectorAll('.filter-button')];
@@ -21,6 +23,11 @@
     const visible = products.filter(p => (activeFilter === 'all' || p.category === activeFilter) && `${p.name} ${p.description}`.toLowerCase().includes(query));
     if (!visible.length) { grid.innerHTML = '<p class="empty-state">Nothing on this part of the menu yet. Try another search or ask us what is available.</p>'; return; }
     grid.innerHTML = visible.map(p => `<article class="product-card"><button class="product-image" data-product="${escapeHTML(p.id)}" aria-label="View ${escapeHTML(p.name)}"><img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.alt)}" loading="lazy"><span class="product-tag">${escapeHTML(p.tag)}</span></button><div class="product-info"><div><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.description)}</p><button class="product-open" data-product="${escapeHTML(p.id)}" aria-label="Discover ${escapeHTML(p.name)}">Discover this <span aria-hidden="true">↗</span></button></div><span class="product-price">${escapeHTML(p.price)}</span></div></article>`).join('');
+  }
+
+  function renderGallery() {
+    if (!galleryGrid) return;
+    galleryGrid.innerHTML = galleryPhotos.map(photo => `<figure><button class="gallery-open" type="button" aria-label="View photo: ${escapeHTML(photo.title)}"><img src="${escapeHTML(photo.image)}" alt="${escapeHTML(photo.alt)}" loading="lazy" decoding="async"></button><figcaption>${escapeHTML(photo.title.toUpperCase())}</figcaption></figure>`).join('');
   }
 
   function renderBasket() {
@@ -134,5 +141,6 @@
     revealTargets.forEach(el => observer.observe(el));
   } else revealTargets.forEach(el => el.classList.add('visible'));
   renderProducts();
+  renderGallery();
   renderBasket();
 })();
