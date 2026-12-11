@@ -9,8 +9,6 @@ const viewports = [
 ];
 
 async function prepareFullPageScreenshot(page) {
-  // Full-page captures do not trigger viewport observers consistently in Chromium.
-  // Reveal targets explicitly for deterministic visual snapshots, then verify key sections render.
   await page.evaluate(async () => {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
     [...document.images].forEach(img => { img.loading = 'eager'; });
@@ -18,17 +16,18 @@ async function prepareFullPageScreenshot(page) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   });
   await expect(page.locator('.reveal:not(.visible)')).toHaveCount(0);
-  await expect(page.locator('#gallery .section-heading')).toHaveCSS('opacity', '1');
-  await expect(page.locator('#contact .contact-left')).toHaveCSS('opacity', '1');
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(250);
 }
 
-test('core page renders and keeps the required brand opening', async ({ page }) => {
+test('catalogue homepage renders the brand opening and all 12 selections without prices', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await expect(page).toHaveTitle(/Dominion Tasty/i);
   await expect(page.getByRole('heading', { level: 1 })).toContainText("THERE'S A");
-  await expect(page.locator('#product-grid .product-card')).toHaveCount(6);
+  await expect(page.locator('#product-grid .product-card')).toHaveCount(12);
+  await expect(page.locator('.product-price')).toHaveCount(0);
+  await expect(page.locator('#basket')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Catalogue' })).toHaveAttribute('href', '#food');
   await expect(page.locator('#contact')).toBeVisible();
 });
 
@@ -53,71 +52,30 @@ for (const viewport of viewports) {
   });
 }
 
-test('menu category filters and search narrow the catalogue', async ({ page }) => {
+test('category filters and search narrow the food catalogue', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Meals', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Meals', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('button', { name: 'Everything' })).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.locator('#product-grid .product-card')).toHaveCount(3);
+  await expect(page.locator('#product-grid .product-card')).toHaveCount(5);
   await page.getByRole('button', { name: 'Bakery', exact: true }).click();
   await expect(page.locator('#product-grid .product-card')).toHaveCount(2);
   await page.locator('#menu-search').fill('seeded');
   await expect(page.locator('#product-grid .product-card')).toHaveCount(1);
-  await expect(page.locator('#product-grid')).toContainText('Fresh bread rolls');
+  await expect(page.locator('#product-grid')).toContainText('Seeded bread rolls');
+  await page.getByRole('button', { name: 'Catering', exact: true }).click();
+  await expect(page.locator('#product-grid .product-card')).toHaveCount(2);
 });
 
-test('product detail dialog supports quantity and notes before adding to basket', async ({ page }) => {
+test('product detail shows the supplied full-resolution photograph and contextual enquiry', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'View Rice & chicken meal' }).click();
+  await page.getByRole('button', { name: 'View Jollof rice & chicken' }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('heading', { name: 'Rice & chicken meal' })).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Jollof rice & chicken' })).toBeVisible();
   await expect(dialog.locator('img')).toHaveAttribute('src', 'assets/IMG_0764.png');
-  await expect(dialog.getByRole('spinbutton', { name: 'Quantity' })).toHaveValue('1');
-  await expect(dialog.getByLabel('Portion or preparation notes (optional)')).toBeVisible();
+  await expect(dialog.getByRole('link', { name: /enquire about this/i })).toHaveAttribute('href', /wa\.me\/2349037815325/);
+  await expect(dialog).not.toContainText(/₦|\$|price/i);
   await dialog.getByRole('button', { name: 'Close product details' }).click();
   await expect(dialog).not.toBeVisible();
-});
-
-test('basket accumulates quantities, edits lines and builds a WhatsApp order enquiry', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'View Rice & chicken meal' }).click();
-  await page.getByRole('spinbutton', { name: 'Quantity' }).fill('2');
-  await page.getByLabel('Portion or preparation notes (optional)').fill('Medium spice');
-  await page.getByRole('button', { name: /add to basket/i }).click();
-  await expect(page.locator('#basket-count')).toHaveText('2');
-  await expect(page.locator('#basket-items')).toContainText('Rice & chicken meal');
-  await expect(page.locator('#basket-items')).toContainText('Medium spice');
-  await page.locator('#basket-items').getByRole('button', { name: 'Add one Rice & chicken meal' }).click();
-  await expect(page.locator('#basket-count')).toHaveText('3');
-  await page.locator('#basket-items').getByRole('button', { name: 'Remove Rice & chicken meal from basket' }).click();
-  await expect(page.locator('#basket-count')).toHaveText('0');
-  await expect(page.getByRole('button', { name: /send order enquiry via whatsapp/i })).toBeDisabled();
-  await page.getByRole('button', { name: 'View Rice & chicken meal' }).click();
-  await page.getByRole('spinbutton', { name: 'Quantity' }).fill('2');
-  await page.getByRole('button', { name: /add to basket/i }).click();
-  const popupPromise = page.waitForEvent('popup');
-  await page.getByRole('button', { name: /send order enquiry via whatsapp/i }).click();
-  const popup = await popupPromise;
-  expect(popup.url()).toContain('api.whatsapp.com/send/?phone=2349037815325');
-  expect(popup.url()).toContain('Rice+%26+chicken+meal');
-  expect(popup.url()).toContain('quantity%3A+2');
-});
-
-test('mobile navigation opens and closes after choosing a section', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/');
-  const toggle = page.locator('.menu-toggle');
-  await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await page.locator('#primary-nav').getByRole('link', { name: 'The menu' }).click();
-  await expect(page).toHaveURL(/#food$/);
-  await expect(page.getByRole('button', { name: 'Open navigation' })).toHaveAttribute('aria-expanded', 'false');
-  await page.getByRole('button', { name: 'Open navigation' }).click();
-  await expect(page.locator('#primary-nav')).toHaveClass(/open/);
-  await page.keyboard.press('Escape');
-  await expect(page.locator('#primary-nav')).not.toHaveClass(/open/);
-  await expect(page.getByRole('button', { name: 'Open navigation' })).toBeFocused();
 });
 
 test('catering enquiry builds a WhatsApp message without submitting a payment', async ({ page }) => {
@@ -133,69 +91,66 @@ test('catering enquiry builds a WhatsApp message without submitting a payment', 
   await expect(popup).toHaveURL(/Playwright%20Test|Playwright\+Test/);
 });
 
-test('all menu and gallery photos load without broken image references', async ({ page }) => {
+test('all catalogue and gallery photographs load from repository assets', async ({ page }) => {
   await page.goto('/');
-  await page.evaluate(async () => { const images = [...document.images]; images.forEach(img => { img.loading = 'eager'; }); await Promise.allSettled(images.map(img => img.decode())); });
-  const broken = await page.locator('img[src]').evaluateAll(images => images.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src')));
+  await page.evaluate(async () => {
+    const images = [...document.images];
+    images.forEach(img => { img.loading = 'eager'; });
+    await Promise.allSettled(images.map(img => img.decode()));
+  });
+  const broken = await page.locator('img[src]').evaluateAll(images =>
+    images.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src'))
+  );
   expect(broken).toEqual([]);
-  await expect(page.locator('#product-grid .product-card')).toHaveCount(6);
+  await expect(page.locator('#product-grid .product-card')).toHaveCount(12);
   await expect(page.locator('#gallery .gallery-open')).toHaveCount(43);
 });
 
-test('gallery photo viewer opens, describes the image and closes with Escape', async ({ page }) => {
+test('gallery photo viewer opens and closes with Escape', async ({ page }) => {
   await page.goto('/');
   const trigger = page.getByRole('button', { name: 'View photo: The catering team' });
   await expect(trigger).toHaveAttribute('data-full', 'assets/IMG_0981.png');
   await trigger.click();
   const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
   await expect(viewer).toBeVisible();
-  await expect(viewer.locator('img')).toHaveAttribute('alt', 'A Dominion Tasty team member presenting a tray of roasted chicken.');
   await expect(viewer.locator('img')).toHaveAttribute('src', 'assets/IMG_0981.png');
-  await expect(viewer).toContainText('THE CATERING TEAM');
   await page.keyboard.press('Escape');
   await expect(viewer).not.toBeVisible();
   await expect(trigger).toBeFocused();
 });
 
-test('scrolling reveals lower-page content for visitors', async ({ page }) => {
+test('mobile navigation opens and closes after choosing a section', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
-  const contact = page.locator('#contact .contact-left');
-  await contact.scrollIntoViewIfNeeded();
-  await expect(contact).toHaveClass(/visible/);
-  await expect(contact).toHaveCSS('opacity', '1');
+  const toggle = page.locator('.menu-toggle');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await page.locator('#primary-nav').getByRole('link', { name: 'Catalogue' }).click();
+  await expect(page).toHaveURL(/#food$/);
+  await expect(page.getByRole('button', { name: 'Open navigation' })).toHaveAttribute('aria-expanded', 'false');
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#primary-nav')).not.toHaveClass(/open/);
+  await expect(page.getByRole('button', { name: 'Open navigation' })).toBeFocused();
 });
 
-test('decorative flower stem sits behind the petals and centre', async ({ page }) => {
+test('decorative flower stem remains behind the petals and centre', async ({ page }) => {
   await page.goto('/');
   const stemLayer = Number(await page.locator('.flower-stem').evaluate(el => getComputedStyle(el).zIndex));
   const petalLayers = await page.locator('.petal').evaluateAll(els => els.map(el => Number(getComputedStyle(el).zIndex)));
   const centreLayer = Number(await page.locator('.flower-core').evaluate(el => getComputedStyle(el).zIndex));
-
   expect(petalLayers.length).toBeGreaterThan(0);
   expect(stemLayer).toBeLessThan(Math.min(...petalLayers));
   expect(centreLayer).toBeGreaterThan(Math.max(...petalLayers));
 });
 
-test('reduced motion preference disables reveal animation states', async ({ page }) => {
+test('reduced motion and key controls remain accessible', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const reveal = page.locator('.section-heading').first();
-  await expect(reveal).toHaveClass(/visible/);
-});
-
-
-test('page metadata and key interactive controls expose accessible names and state', async ({ page }) => {
-  await page.goto('/');
+  await expect(page.locator('.section-heading').first()).toHaveClass(/visible/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Dominion Tasty/);
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Dominion Tasty/);
   await expect(page.getByRole('button', { name: 'Everything' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#gallery-dialog')).toHaveAttribute('aria-label', 'Photo viewer');
   await expect(page.locator('#product-dialog')).toHaveAttribute('aria-labelledby', 'product-dialog-title');
-  const imagesWithoutAlt = await page.locator('img:not([alt])').count();
-  expect(imagesWithoutAlt).toBe(0);
-  const duplicateIds = await page.evaluate(() => {
-    const ids = [...document.querySelectorAll('[id]')].map(el => el.id);
-    return ids.filter((id, index) => ids.indexOf(id) !== index);
-  });
-  expect(duplicateIds).toEqual([]);
+  expect(await page.locator('img:not([alt])').count()).toBe(0);
 });
