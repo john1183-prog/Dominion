@@ -206,4 +206,5 @@
  .reveal{opacity:1;transform:none;transition:none;will-change:auto}
  .primary-nav,.primary-nav.open{transform:none;transition:none}
  .service-row>div,.contact-links a{transition:none}
+ *,*:before,*:after{animation-duration:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;scroll-behavior:auto!important}
 }
