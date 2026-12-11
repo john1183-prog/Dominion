@@ -1,10 +1,10 @@
 # Dominion Tasty Global Services
 
-A clean, static-first website starter built from scratch. No framework, build step, database or paid service is required to preview it.
+A static-first catalogue and brand website for Dominion Tasty. No framework, build step, database or paid service is required to preview it.
 
 ## Preview locally
 
-Open `index.html` in a browser, or run a local static server from this folder:
+Open `index.html` in a browser, or run a local static server:
 
 ```bash
 python3 -m http.server 8000
@@ -14,43 +14,44 @@ Then visit `http://localhost:8000`.
 
 ## Project structure
 
-- `index.html` - page structure and content
+- `index.html` - page structure and business content
 - `css/styles.css` - responsive visual system and layout
-- `js/products.js` - starter menu catalogue data
-- `js/main.js` - menu filtering, product details, mobile navigation, basket and WhatsApp enquiry flow
+- `js/products.js` - catalogue entries and supplied-photo gallery
+- `js/main.js` - catalogue filtering, search, product details, gallery, mobile navigation and WhatsApp enquiries
 
-## Before launch: business details to confirm
+## Catalogue and photography
 
-1. Confirm the WhatsApp number currently shown in the site (`+234 903 781 5325`) and the correct WhatsApp destination.
-2. Eleven selected Dominion Tasty photos are optimized as local WebP assets in `assets/` and used across the hero, menu, services and gallery.
-3. Replace starter menu concepts in `js/products.js` with the real menu, descriptions, portion sizes, prices and availability. No prices or customer metrics have been invented.
-4. Confirm service area, delivery/collection arrangements, lead times and event enquiry process.
-5. Confirm email and Instagram links in the contact section.
-6. Add approved testimonials, chef/team details and business credentials only after they are supplied.
-7. Configure the final domain and hosting account under the business owner's control.
+- The catalogue currently contains 12 selections across meals, small chops, bakery and catering.
+- All catalogue and gallery photography comes from assets already supplied in this repository by Dominion Tasty.
+- Product cards use the existing preview images; product details and gallery viewing use the existing full-size companions.
+- No external stock photographs or generated images have been introduced.
+- No prices are displayed. Product enquiries open WhatsApp with the selected item named in the message.
+- Catalogue descriptions are based on what is visibly represented in the supplied photographs. The owner should confirm final product names, descriptions and availability before treating this as the definitive menu.
 
-## Ordering model
+## Contact and ordering
 
-This first version uses a WhatsApp-first enquiry flow. Product enquiries and the catering form open WhatsApp with a prefilled message. It does not collect payment or claim to place a confirmed order. Online checkout can be added once the payment provider, fulfilment process and order management are selected.
+The site is a catalogue, not a checkout system. It does not collect payment or confirm an order. Visitors can enquire about a catalogue selection or use the catering enquiry form to start a WhatsApp conversation.
 
-## Deployment
+The current WhatsApp destination in `js/main.js` and `index.html` is `+234 903 781 5325`. This number still requires confirmation by the business owner before launch. Email and Instagram links are configured in the contact section.
 
-The folder can be deployed as a static site to GitHub Pages, Vercel, Netlify or another static host. No build command is needed; the publish directory is the project root.
+## Before final launch
 
-
-## Current ordering experience
-
-- Customers can browse the illustrative catalogue, add items to a temporary basket, adjust quantities and include preparation notes.
-- The basket creates a WhatsApp order enquiry. Dominion Tasty confirms availability, portions, prices, delivery or collection and payment instructions directly with the customer.
-- The basket is held in the current browser page only. It is not an order reservation and is cleared when the page is refreshed or closed.
-- No online payment is processed or collected by this website.
+1. Confirm the WhatsApp destination and business contact details.
+2. Confirm product names, descriptions, categories and current availability.
+3. Confirm service area, delivery/collection arrangements and event enquiry process.
+4. Add approved logo, chef/team details, testimonials and business credentials only when supplied.
+5. Configure the final domain and hosting account under the business owner's control.
 
 ## Verification
 
-- Playwright browser tests cover the main page, five viewport widths, menu filtering/search, product details, basket interactions, WhatsApp enquiry composition, mobile navigation, gallery dialog, reduced motion, metadata and basic accessibility checks.
-- GitHub Actions runs the browser suite for pull requests and uploads reports/screenshots.
-- Automated checks are a baseline, not a substitute for final manual device checks and owner approval of contact details and business content.
+Playwright browser tests cover the brand opening, all 12 catalogue selections, category filters, search, product detail enquiries, all gallery photographs, five responsive viewport sizes, mobile navigation, reduced motion, the flower layering and basic accessibility checks.
 
-## Temporary content
+Run the suite with:
 
-The supplied food, bakery, team and catering photographs are now used on the site. Starter catalogue names and descriptions remain provisional until the owner confirms the complete menu, portions, prices and availability. Do not represent the current catalogue as a definitive price list.
+```bash
+npm install
+npx playwright install chromium
+npm run test:e2e
+```
+
+Automated checks are a baseline, not a substitute for final manual device checks and owner approval of business content.
