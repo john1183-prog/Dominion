@@ -1,0 +1,68 @@
+name: Convert original HEIC photos
+
+on:
+  push:
+    paths:
+      - "assets/*.HEIC"
+      - ".github/workflows/convert-heic-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Install lossless image tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libheif-examples python3-pil
+      - name: Convert originals to full-resolution PNG
+        run: |
+          shopt -s nullglob
+          for source in assets/*.HEIC; do
+            target="${source%.HEIC}.png"
+            if [ ! -f "$target" ]; then
+              echo "Converting $source"
+              heif-convert "$source" "$target"
+            fi
+          done
+      - name: Build photo contact sheet for visual matching
+        run: |
+          python3 - <<'PY'
+          from PIL import Image, ImageOps, ImageDraw
+          from pathlib import Path
+          files = sorted(Path("assets").glob("IMG_*.png"))
+          cell_w, cell_h, label_h, cols = 260, 230, 28, 5
+          rows = (len(files) + cols - 1) // cols
+          sheet = Image.new("RGB", (cols * cell_w, rows * (cell_h + label_h)), "#f4f0e7")
+          draw = ImageDraw.Draw(sheet)
+          for i, path in enumerate(files):
+              im = Image.open(path).convert("RGB")
+              im.thumbnail((cell_w - 12, cell_h - 12))
+              x = (i % cols) * cell_w + (cell_w - im.width) // 2
+              y = (i // cols) * (cell_h + label_h) + (cell_h - im.height) // 2
+              sheet.paste(im, (x, y))
+              draw.text(((i % cols) * cell_w + 8, (i // cols) * (cell_h + label_h) + cell_h + 5), path.name, fill="#202820")
+          sheet.save("/tmp/dominion-contact-sheet.jpg", quality=92)
+          print(f"Contact sheet includes {len(files)} photos")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dominion-photo-contact-sheet
+          path: /tmp/dominion-contact-sheet.jpg
+          retention-days: 7
+      - name: Commit generated PNG files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/IMG_*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Add full-resolution PNG versions of original photos"
+            git push origin HEAD:main
+          fi
