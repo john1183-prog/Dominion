@@ -72,6 +72,7 @@ test('product detail dialog supports quantity and notes before adding to basket'
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('heading', { name: 'Rice & chicken meal' })).toBeVisible();
+  await expect(dialog.locator('img')).toHaveAttribute('src', 'assets/IMG_0764.png');
   await expect(dialog.getByRole('spinbutton', { name: 'Quantity' })).toHaveValue('1');
   await expect(dialog.getByLabel('Portion or preparation notes (optional)')).toBeVisible();
   await dialog.getByRole('button', { name: 'Close product details' }).click();
@@ -144,10 +145,12 @@ test('all menu and gallery photos load without broken image references', async (
 test('gallery photo viewer opens, describes the image and closes with Escape', async ({ page }) => {
   await page.goto('/');
   const trigger = page.getByRole('button', { name: 'View photo: The catering team' });
+  await expect(trigger).toHaveAttribute('data-full', 'assets/IMG_0981.png');
   await trigger.click();
   const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
   await expect(viewer).toBeVisible();
   await expect(viewer.locator('img')).toHaveAttribute('alt', 'A Dominion Tasty team member presenting a tray of roasted chicken.');
+  await expect(viewer.locator('img')).toHaveAttribute('src', 'assets/IMG_0981.png');
   await expect(viewer).toContainText('THE CATERING TEAM');
   await page.keyboard.press('Escape');
   await expect(viewer).not.toBeVisible();
