@@ -10,6 +10,32 @@
   let activeFilter = 'all';
   const whatsapp = '2349037815325';
   const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const revealSelector = '.section-kicker,.section-heading,.intro-content,.services-image,.services-copy>p,.services-copy>.button,.product-card,.service-row,.flower-art,.gallery-grid figure,.contact-left,.enquiry-form,.cta-band h2,.cta-band>p,.cta-band>.button';
+  let revealObserver = null;
+
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -42px 0px' });
+  }
+
+  function registerRevealTargets(root = document) {
+    const targets = [];
+    if (root.nodeType === 1 && root.matches(revealSelector)) targets.push(root);
+    if (root.querySelectorAll) targets.push(...root.querySelectorAll(revealSelector));
+    targets.forEach(el => {
+      if (el.classList.contains('reveal')) return;
+      el.classList.add('reveal');
+      if (revealObserver) revealObserver.observe(el);
+      else el.classList.add('visible');
+    });
+  }
+
   const enquiryUrl = product => {
     const message = product
       ? 'Hello Dominion Tasty, I am interested in: ' + product.name + '. Please share more details and current availability.'
@@ -28,7 +54,7 @@
       return;
     }
     grid.innerHTML = visible.map((p, index) =>
-      '<article class="product-card" style="--card-index:' + index + '">' +
+      '<article class="product-card" style="--card-index:' + index + ';--reveal-delay:' + (index * 45) + 'ms">' +
         '<button class="product-image" data-product="' + escapeHTML(p.id) + '" aria-label="View ' + escapeHTML(p.name) + '">' +
           '<img src="' + escapeHTML(p.image) + '" alt="' + escapeHTML(p.alt) + '" loading="lazy" decoding="async">' +
           '<span class="product-tag">' + escapeHTML(p.tag) + '</span><span class="product-image-mark" aria-hidden="true">↗</span>' +
@@ -37,15 +63,17 @@
           '<button class="product-open" data-product="' + escapeHTML(p.id) + '" aria-label="Discover ' + escapeHTML(p.name) + '">Discover this <span aria-hidden="true">↗</span></button>' +
         '</div></article>'
     ).join('');
+    registerRevealTargets(grid);
   }
 
   function renderGallery() {
     if (!galleryGrid) return;
-    galleryGrid.innerHTML = galleryPhotos.map(photo =>
-      '<figure><button class="gallery-open" type="button" aria-label="View photo: ' + escapeHTML(photo.title) + '" data-full="' + escapeHTML(photo.fullImage || photo.image) + '">' +
+    galleryGrid.innerHTML = galleryPhotos.map((photo, index) =>
+      '<figure style="--reveal-delay:' + ((index % 6) * 45) + 'ms"><button class="gallery-open" type="button" aria-label="View photo: ' + escapeHTML(photo.title) + '" data-full="' + escapeHTML(photo.fullImage || photo.image) + '">' +
       '<img src="' + escapeHTML(photo.image) + '" alt="' + escapeHTML(photo.alt) + '" loading="lazy" decoding="async"></button>' +
       '<figcaption>' + escapeHTML(photo.title.toUpperCase()) + '</figcaption></figure>'
     ).join('');
+    registerRevealTargets(galleryGrid);
   }
 
   function openProduct(id) {
@@ -129,15 +157,8 @@
 
   const year = document.querySelector('#year');
   if (year) year.textContent = new Date().getFullYear();
-  const revealTargets = document.querySelectorAll('.section-kicker, .section-heading, .product-card, .service-row, .gallery-grid figure, .contact-left, .enquiry-form');
-  revealTargets.forEach(el => el.classList.add('reveal'));
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
-    }), {threshold:.12});
-    revealTargets.forEach(el => observer.observe(el));
-  } else revealTargets.forEach(el => el.classList.add('visible'));
 
   renderProducts();
   renderGallery();
+  registerRevealTargets(document);
 })();
