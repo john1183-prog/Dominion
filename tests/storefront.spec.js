@@ -155,3 +155,49 @@ test('reduced motion and key controls remain accessible', async ({ page }) => {
   await expect(page.locator('#product-dialog')).toHaveAttribute('aria-labelledby', 'product-dialog-title');
   expect(await page.locator('img:not([alt])').count()).toBe(0);
 });
+
+
+test('natural reveals apply to initial and dynamically filtered content', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const firstCard = page.locator('#product-grid .product-card').first();
+  await expect(firstCard).toHaveClass(/reveal/);
+  await firstCard.scrollIntoViewIfNeeded();
+  await expect(firstCard).toHaveClass(/visible/);
+
+  await page.getByRole('button', { name: 'Bakery', exact: true }).click();
+  const filteredCard = page.locator('#product-grid .product-card').first();
+  await expect(filteredCard).toHaveClass(/reveal/);
+  await filteredCard.scrollIntoViewIfNeeded();
+  await expect(filteredCard).toHaveClass(/visible/);
+
+  const galleryFigure = page.locator('#gallery-grid figure').first();
+  await expect(galleryFigure).toHaveClass(/reveal/);
+  await galleryFigure.scrollIntoViewIfNeeded();
+  await expect(galleryFigure).toHaveClass(/visible/);
+});
+
+test('dialog and mobile navigation use short transitions', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'View Jollof rice & chicken' }).click();
+  const dialog = page.locator('#product-dialog');
+  await expect(dialog).toBeVisible();
+  expect(await dialog.evaluate(el => getComputedStyle(el).animationName)).toContain('dialog-arrive');
+  await dialog.getByRole('button', { name: 'Close product details' }).click();
+
+  const toggle = page.getByRole('button', { name: 'Open navigation' });
+  await toggle.click();
+  const nav = page.locator('#primary-nav');
+  await expect(nav).toHaveClass(/open/);
+  expect(await nav.evaluate(el => getComputedStyle(el).transitionDuration)).toContain('0.32s');
+});
+
+test('reduced motion removes decorative movement', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const reveal = page.locator('.section-heading').first();
+  await expect(reveal).toHaveClass(/visible/);
+  expect(await reveal.evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
+  expect(await page.locator('.hero-copy h1').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
+});
