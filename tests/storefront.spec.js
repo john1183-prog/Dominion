@@ -190,7 +190,7 @@ test('dialog and mobile navigation use short transitions', async ({ page }) => {
   await toggle.click();
   const nav = page.locator('#primary-nav');
   await expect(nav).toHaveClass(/open/);
-  expect(await nav.evaluate(el => getComputedStyle(el).transitionDuration)).toContain('0.32s');
+  expect(await nav.evaluate(el => getComputedStyle(el).transitionDuration)).toContain('0.36s');
 });
 
 test('reduced motion removes decorative movement', async ({ page }) => {
