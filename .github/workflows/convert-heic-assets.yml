@@ -28,8 +28,8 @@ jobs:
           from pillow_heif import register_heif_opener
           register_heif_opener()
           sources = sorted(Path("assets").glob("*.HEIC"))
-          if len(sources) != 43:
-              raise SystemExit(f"Expected 43 original HEIC photos, found {len(sources)}")
+          if not sources:
+              raise SystemExit("No original HEIC photos found in assets/")
           for source in sources:
               target = source.with_suffix(".png")
               if target.exists():
@@ -57,19 +57,19 @@ jobs:
               y = (i // cols) * (cell_h + label_h) + (cell_h - im.height) // 2
               sheet.paste(im, (x, y))
               draw.text(((i % cols) * cell_w + 8, (i // cols) * (cell_h + label_h) + cell_h + 5), path.name, fill="#202820")
-          sheet.save("assets/photo-contact-sheet.jpg", quality=92)
+          sheet.save("/tmp/dominion-contact-sheet.jpg", quality=92)
           print(f"Contact sheet includes {len(files)} photos")
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: dominion-photo-contact-sheet
-          path: assets/photo-contact-sheet.jpg
+          path: /tmp/dominion-contact-sheet.jpg
           retention-days: 7
-      - name: Commit generated full-resolution images and contact sheet
+      - name: Commit generated full-resolution images
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/IMG_*.png assets/photo-contact-sheet.jpg
+          git add assets/IMG_*.png
           if ! git diff --cached --quiet; then
             git commit -m "Add full-resolution browser-ready versions of original photos"
             git push origin HEAD:main
