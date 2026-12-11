@@ -160,3 +160,50 @@
 }
 @media(max-width:380px){.product-image{height:155px}.product-info h3{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.product-card{animation:none}.product-image img,.product-image-mark{transition:none}}
+
+
+/* Natural motion pass: quiet, quick feedback that never competes with the food. */
+:root{--motion-ease:cubic-bezier(.22,.68,0,1);--motion-fast:180ms;--motion-base:420ms}
+.site-header{transition:background-color var(--motion-base) ease,border-color var(--motion-base) ease}
+.primary-nav>a:not(.nav-cta){position:relative;transition:color var(--motion-fast) ease}
+.primary-nav>a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--orange);transition:right 240ms var(--motion-ease)}
+.primary-nav>a:not(.nav-cta):hover::after,.primary-nav>a:not(.nav-cta):focus-visible::after{right:0}
+.nav-cta,.button,.text-link,.underlined-link,.contact-links a{transition:color var(--motion-fast) ease,background-color var(--motion-fast) ease,border-color var(--motion-fast) ease,transform var(--motion-fast) var(--motion-ease)}
+.button:hover{transform:translateY(-2px)}
+.button:active{transform:translateY(0)}
+.hero-copy>.eyebrow,.hero-copy>h1,.hero-copy>.hero-intro,.hero-copy>.hero-actions,.hero-visual{animation:hero-arrive 760ms var(--motion-ease) both}
+.hero-copy>h1{animation-delay:70ms}
+.hero-copy>.hero-intro{animation-delay:130ms}
+.hero-copy>.hero-actions{animation-delay:190ms}
+.hero-visual{animation-delay:110ms}
+@keyframes hero-arrive{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.reveal{opacity:0;transform:translate3d(0,16px,0);transition:opacity 680ms var(--motion-ease),transform 680ms var(--motion-ease);transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
+.reveal.visible{opacity:1;transform:translate3d(0,0,0)}
+.product-card.reveal{animation:none}
+.product-image img,.gallery-open img{transition:transform 680ms var(--motion-ease)}
+.product-image-mark{transition:opacity 220ms ease,transform 220ms var(--motion-ease)}
+.filter-button{transition:color var(--motion-fast) ease,border-color var(--motion-fast) ease}
+.service-row{transition:border-color 240ms ease}
+.service-row>div{transition:transform 260ms var(--motion-ease)}
+.service-row:hover>div{transform:translateX(3px)}
+.gallery-open{transition:transform 260ms var(--motion-ease)}
+.gallery-open:active{transform:scale(.995)}
+.contact-links a{transition:padding-left 220ms var(--motion-ease),color 180ms ease}
+.contact-links a:hover{padding-left:5px}
+.product-dialog[open],.gallery-dialog[open]{animation:dialog-arrive 300ms var(--motion-ease) both}
+.product-dialog[open]::backdrop,.gallery-dialog[open]::backdrop{animation:backdrop-arrive 260ms ease both}
+@keyframes dialog-arrive{from{opacity:0;transform:translateY(10px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes backdrop-arrive{from{opacity:0}to{opacity:1}}
+/* Keep the mobile menu in the layout so it can open and close smoothly. */
+@media(max-width:650px){
+ .primary-nav{display:flex;max-height:0;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-7px);padding:0 6%;transition:max-height 320ms var(--motion-ease),opacity 220ms ease,transform 260ms var(--motion-ease),padding 260ms ease,visibility 0s linear 320ms}
+ .primary-nav.open{display:flex;max-height:360px;opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);padding:22px 6% 28px;transition:max-height 360ms var(--motion-ease),opacity 220ms ease,transform 260ms var(--motion-ease),padding 260ms ease,visibility 0s}
+ .primary-nav>a:not(.nav-cta)::after{display:none}
+ .hero-copy>.eyebrow,.hero-copy>h1,.hero-copy>.hero-intro,.hero-copy>.hero-actions,.hero-visual{animation-duration:620ms}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-copy>.eyebrow,.hero-copy>h1,.hero-copy>.hero-intro,.hero-copy>.hero-actions,.hero-visual,.product-dialog[open],.gallery-dialog[open]{animation:none}
+ .reveal{opacity:1;transform:none;transition:none;will-change:auto}
+ .primary-nav,.primary-nav.open{transform:none;transition:none}
+ .service-row>div,.contact-links a{transition:none}
+}
