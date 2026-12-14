@@ -216,7 +216,7 @@ test('food-led motion is present, intentional and removed for reduced-motion vis
   expect(await flower.locator('.p1').evaluate(el => getComputedStyle(el).animationName)).toBe('petal-open');
   expect(await flower.locator('.flower-stem').evaluate(el => getComputedStyle(el).animationName)).toBe('stem-grow');
 
-  const cardImage = page.locator('.product-card .product-image');
+  const cardImage = page.locator('.product-card .product-image').first();
   await cardImage.hover();
   expect(await cardImage.evaluate(el => getComputedStyle(el).transitionDuration)).toContain('0.36s');
 
