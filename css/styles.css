@@ -208,3 +208,38 @@
  .service-row>div,.contact-links a{transition:none}
  *,*:before,*:after{animation-duration:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;scroll-behavior:auto!important}
 }
+
+/* Sensory motion pass: let the photography and the little details breathe. */
+.hero-image-wrap img{animation:food-arrive 1.45s cubic-bezier(.2,.7,.15,1) both;transform-origin:center}
+@keyframes food-arrive{from{opacity:.72;transform:scale(1.055)}to{opacity:1;transform:scale(1)}}
+.image-stamp{animation:stamp-arrive 720ms cubic-bezier(.18,.8,.22,1.15) 420ms both}
+@keyframes stamp-arrive{from{opacity:0;transform:translate3d(-12px,8px,0) rotate(-22deg) scale(.78)}to{opacity:1;transform:translate3d(0,0,0) rotate(-12deg) scale(1)}}
+.flower-art.reveal.visible .petal{animation:petal-open 680ms cubic-bezier(.18,.75,.25,1.2) both}
+.flower-art.reveal.visible .p1{animation-delay:80ms}
+.flower-art.reveal.visible .p2{animation-delay:140ms}
+.flower-art.reveal.visible .p3{animation-delay:200ms}
+.flower-art.reveal.visible .p4{animation-delay:260ms}
+.flower-art.reveal.visible .p5{animation-delay:320ms}
+.flower-art.reveal.visible .flower-stem{animation:stem-grow 620ms cubic-bezier(.2,.7,.2,1) both}
+.flower-art.reveal.visible .flower-core{animation:core-bloom 520ms cubic-bezier(.18,.8,.25,1.25) 360ms both}
+@keyframes petal-open{from{opacity:.25;scale:.72}to{opacity:1;scale:1}}
+@keyframes stem-grow{from{scale:1 .15;opacity:.4}to{scale:1 1;opacity:1}}
+@keyframes core-bloom{from{scale:.35;opacity:.4}to{scale:1;opacity:1}}
+.product-card .product-image{transition:box-shadow 360ms ease,transform 360ms cubic-bezier(.22,.68,0,1)}
+.product-card:hover .product-image{transform:translateY(-4px);box-shadow:0 16px 34px #263a261c}
+.product-card:hover .product-info h3{color:var(--orange);transition:color 240ms ease}
+.gallery-open{overflow:hidden}
+.gallery-open:hover img,.gallery-open:focus-visible img{transform:scale(1.045)}
+.gallery-grid figure figcaption{transition:color 240ms ease,letter-spacing 240ms ease}
+.gallery-grid figure:hover figcaption{color:var(--orange);letter-spacing:.16em}
+.cta-flower{transform-origin:center;animation:cta-drift 8s ease-in-out infinite}
+@keyframes cta-drift{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(5deg) translateY(-8px)}}
+@media(max-width:650px){
+ .hero-image-wrap img{animation-duration:1.1s}
+ .product-card:hover .product-image{transform:none;box-shadow:none}
+ .gallery-open:hover img{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-image-wrap img,.image-stamp,.flower-art.reveal.visible .petal,.flower-art.reveal.visible .flower-stem,.flower-art.reveal.visible .flower-core,.cta-flower{animation:none!important}
+ .product-card .product-image,.product-card:hover .product-image,.gallery-open:hover img{transform:none!important;box-shadow:none!important}
+}
