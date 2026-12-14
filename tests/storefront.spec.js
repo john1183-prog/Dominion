@@ -201,3 +201,28 @@ test('reduced motion removes decorative movement', async ({ page }) => {
   expect(await reveal.evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
   expect(await page.locator('.hero-copy h1').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
 });
+
+test('food-led motion is present, intentional and removed for reduced-motion visitors', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const heroImage = page.locator('.hero-image-wrap img');
+  await expect(heroImage).toBeVisible();
+  expect(await heroImage.evaluate(el => getComputedStyle(el).animationName)).toBe('food-arrive');
+  expect(await page.locator('.image-stamp').evaluate(el => getComputedStyle(el).animationName)).toBe('stamp-arrive');
+
+  const flower = page.locator('.flower-art');
+  await flower.scrollIntoViewIfNeeded();
+  await expect(flower).toHaveClass(/visible/);
+  expect(await flower.locator('.p1').evaluate(el => getComputedStyle(el).animationName)).toBe('petal-open');
+  expect(await flower.locator('.flower-stem').evaluate(el => getComputedStyle(el).animationName)).toBe('stem-grow');
+
+  const cardImage = page.locator('.product-card .product-image');
+  await cardImage.hover();
+  expect(await cardImage.evaluate(el => getComputedStyle(el).transitionDuration)).toContain('0.36s');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  expect(await page.locator('.hero-image-wrap img').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
+  expect(await page.locator('.image-stamp').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
+  expect(await page.locator('.cta-flower').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
+});
