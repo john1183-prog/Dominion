@@ -54,21 +54,36 @@
       <div class="menu-toolbar"><div class="filter-list" role="group" aria-label="Filter catalogue"><button class="filter-button active" data-filter="all" aria-pressed="true">Everything</button><button class="filter-button" data-filter="meals" aria-pressed="false">Meals</button><button class="filter-button" data-filter="small-chops" aria-pressed="false">Small chops</button><button class="filter-button" data-filter="bakery" aria-pressed="false">Bakery</button><button class="filter-button" data-filter="catering" aria-pressed="false">Catering</button></div><label class="search-box"><span class="sr-only">Search catalogue</span><input id="menu-search" type="search" placeholder="Search the catalogue..." autocomplete="off"><span>⌕</span></label></div>
       <div class="product-grid" id="product-grid" aria-live="polite"></div>
       <p class="menu-footnote">A selection of Dominion Tasty food and catering work. Contact the team to discuss current availability and your requirements.</p>
+      <div class="catalogue-next-step">
+        <div><span class="section-kicker">READY TO CHOOSE?</span><p>Explore the full menu, see the prices and find the right pack for your table.</p></div>
+        <a class="button button-dark" href="menu.html">View menu &amp; prices <span>↗</span></a>
+        <a class="catalogue-whatsapp" href="https://wa.me/2349037815325?text=Hello%20Dominion%20Tasty%2C%20I%20would%20like%20help%20choosing%20from%20the%20menu." target="_blank" rel="noopener">Ask about an order <span>↗</span></a>
+      </div>
     </section>
     <section class="services-section" id="services">
       <div class="services-image"><img src="assets/previews/IMG_0707.png" alt="Staff serving rice and accompaniments at a catering event" loading="lazy"><span class="photo-label">A REASON TO GATHER</span></div>
       <div class="services-copy"><div class="section-kicker">03 / THE WAY WE SHOW UP</div><h2>For the everyday<br>and the <em>once-in-a-while.</em></h2><p>Whether it's lunch for one or a room full of loved ones, we bring the same care to every plate and every detail.</p>
-        <div class="service-row"><span>01</span><div><h3>Everyday food</h3><p>Comforting meals for your day, made with care.</p></div><b>↗</b></div>
-        <div class="service-row"><span>02</span><div><h3>Celebrations & weddings</h3><p>Food and thoughtful service for the big days.</p></div><b>↗</b></div>
-        <div class="service-row"><span>03</span><div><h3>Corporate & group catering</h3><p>Well-planned spreads for teams and gatherings.</p></div><b>↗</b></div>
-        <div class="service-row"><span>04</span><div><h3>Bakery & savoury bites</h3><p>Fresh bakes and savoury bites for sharing.</p></div><b>↗</b></div>
+        <a class="service-row" href="menu.html#rice" aria-label="Everyday food menu and rice bowls"><span>01</span><div><h3>Everyday food</h3><p>Comforting meals for your day, made with care.</p></div><b aria-hidden="true">↗</b></div>
+        <a class="service-row" href="menu.html#catering" aria-label="Celebration and wedding catering"><span>02</span><div><h3>Celebrations & weddings</h3><p>Food and thoughtful service for the big days.</p></a><b aria-hidden="true">↗</b></div>
+        <a class="service-row" href="menu.html#catering" aria-label="Corporate and group catering"><span>03</span><div><h3>Corporate & group catering</h3><p>Well-planned spreads for teams and gatherings.</p></a><b aria-hidden="true">↗</b></div>
+        <a class="service-row" href="menu.html#snacks" aria-label="Bakery, snacks and savoury bites"><span>04</span><div><h3>Bakery & savoury bites</h3><p>Fresh bakes and savoury bites for sharing.</p></a><b aria-hidden="true">↗</b></div>
         <a class="button button-light" href="#contact">Tell us what you're planning <span>↗</span></a>
-      </div>
+      </a>
     </section>
     <section class="flower-break section-pad" aria-label="A moment to make room for something beautiful"><div class="flower-photo-wrap"><img class="flower-photo-fallback" src="assets/previews/IMG_0764.png" alt="Dominion Tasty meal with rice, roasted chicken and fresh sides" loading="lazy"><img class="flower-photo-stock" src="https://images.pexels.com/photos/37538487/pexels-photo-37538487.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-stock-src="https://www.pexels.com/photo/jollof-rice-and-chicken-meal-in-abuja-cafe-setting-37538487/" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer" onload="this.classList.add('loaded')"></div><p class="flower-quote">A little care changes <em>everything.</em></p><span class="flower-caption">PHOTO: HARRUN MUHAMMAD / PEXELS · THE BEAUTY IS IN THE DETAILS</span></section>
     <section class="gallery-section section-pad" id="gallery">
       <div class="section-heading"><div><div class="section-kicker">04 / A FEAST FOR THE EYES</div><h2>Made to be<br><em>remembered.</em></h2></div><p>A closer look at the food, generous portions and people behind every order.</p></div>
+      <div class="gallery-tools">
+        <div class="gallery-filters" role="group" aria-label="Filter gallery photographs">
+          <button class="gallery-filter active" type="button" data-gallery-filter="all" aria-pressed="true">All photos</button>
+          <button class="gallery-filter" type="button" data-gallery-filter="meals" aria-pressed="false">Meals &amp; packs</button>
+          <button class="gallery-filter" type="button" data-gallery-filter="bakery" aria-pressed="false">Bakery &amp; snacks</button>
+          <button class="gallery-filter" type="button" data-gallery-filter="catering" aria-pressed="false">Catering</button>
+        </div>
+        <p class="gallery-count" id="gallery-count" aria-live="polite">Showing selected photographs</p>
+      </div>
       <div class="gallery-grid" id="gallery-grid" aria-label="Dominion Tasty food and catering photographs"></div>
+      <div class="gallery-more-wrap"><button class="button button-light gallery-more" id="gallery-more" type="button" hidden>Show more photos <span>↓</span></button></div>
       <dialog class="gallery-dialog" id="gallery-dialog" aria-label="Photo viewer">
         <button class="gallery-dialog-close" type="button" aria-label="Close photo viewer">×</button>
         <img id="gallery-dialog-image" alt="">
