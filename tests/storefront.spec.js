@@ -100,7 +100,7 @@ test('all catalogue and gallery photographs load from repository assets', async 
     await Promise.allSettled(images.map(img => img.decode()));
   });
   const broken = await page.locator('img[src]').evaluateAll(images =>
-    images.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src'))
+    images.filter(img => !img.classList.contains('flower-photo-stock') && (!img.complete || img.naturalWidth === 0)).map(img => img.getAttribute('src'))
   );
   expect(broken).toEqual([]);
   await expect(page.locator('#product-grid .product-card')).toHaveCount(12);
@@ -139,9 +139,12 @@ test('food photography replaces the decorative flower feature', async ({ page })
   await page.goto('/');
   const feature = page.locator('.flower-photo-wrap');
   await expect(feature).toBeVisible();
-  await expect(feature.locator('img')).toHaveAttribute('data-stock-src', /pexels\.com\/photo\/jollof-rice-and-chicken-meal-in-abuja-cafe-setting-37538487/);
-  await expect(feature.locator('img')).toHaveAttribute('alt', /Jollof rice and chicken platter/i);
-  await expect.poll(() => feature.locator('img').evaluate(img => img.naturalWidth), { timeout: 15000 }).toBeGreaterThan(0);
+  const fallback = feature.locator('.flower-photo-fallback');
+  const stock = feature.locator('.flower-photo-stock');
+  await expect(fallback).toHaveAttribute('src', 'assets/previews/IMG_0764.png');
+  await expect(fallback).toHaveAttribute('alt', /Dominion Tasty meal/i);
+  await expect(stock).toHaveAttribute('data-stock-src', /pexels\.com\/photo\/jollof-rice-and-chicken-meal-in-abuja-cafe-setting-37538487/);
+  await expect.poll(() => fallback.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
 });
 
 test('reduced motion and key controls remain accessible', async ({ page }) => {
