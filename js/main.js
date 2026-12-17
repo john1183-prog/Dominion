@@ -11,7 +11,7 @@
   const whatsapp = '2349037815325';
   const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const revealSelector = '.section-kicker,.section-heading,.intro-content,.services-image,.services-copy>p,.services-copy>.button,.product-card,.service-row,.flower-art,.gallery-grid figure,.contact-left,.enquiry-form,.cta-band h2,.cta-band>p,.cta-band>.button';
+  const revealSelector = '.section-kicker,.section-heading,.intro-content,.services-image,.services-copy>p,.services-copy>.button,.product-card,.service-row,.flower-photo-wrap,.gallery-grid figure,.contact-left,.enquiry-form,.cta-band h2,.cta-band>p,.cta-band>.button';
   let revealObserver = null;
 
   if ('IntersectionObserver' in window && !reduceMotion.matches) {
