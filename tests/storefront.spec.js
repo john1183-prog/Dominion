@@ -139,7 +139,7 @@ test('food photography replaces the decorative flower feature', async ({ page })
   await page.goto('/');
   const feature = page.locator('.flower-photo-wrap');
   await expect(feature).toBeVisible();
-  await expect(feature.locator('img')).toHaveAttribute('src', 'assets/previews/IMG_0764.png');
+  await expect(feature.locator('img')).toHaveAttribute('src', /images\.unsplash\.com\/photo-1638436684761-7e59f8a9072f/);
   await expect(feature.locator('img')).toHaveAttribute('alt', /Nigerian Jollof rice/i);
   await expect.poll(() => feature.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
 });
