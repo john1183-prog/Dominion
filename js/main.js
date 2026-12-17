@@ -66,15 +66,71 @@
     registerRevealTargets(grid);
   }
 
+  const galleryFilters = [...document.querySelectorAll('[data-gallery-filter]')];
+  const galleryMore = document.querySelector('#gallery-more');
+  const galleryCount = document.querySelector('#gallery-count');
+  let activeGalleryFilter = 'all';
+  let galleryLimit = 12;
+  const galleryPriority = [
+    'IMG_0764.png', 'IMG_0707.png', 'IMG_0999.png', 'IMG_0509.png',
+    'IMG_0768.png', 'IMG_0161.png', 'IMG_0981.png', 'IMG_0544.png',
+    'IMG_0706.png', 'IMG_0163.png', 'IMG_1019.png', 'IMG_1038.png'
+  ];
+  const galleryFilename = photo => (photo.image || '').split('/').pop();
+  const galleryCategory = photo => {
+    const file = galleryFilename(photo);
+    if (/^IMG_(016|017|018|019|020|021|0999|1005|1019|1021|1022)/.test(file)) return 'bakery';
+    if (/^IMG_(0706|0707|0708|0709|0981|1038)/.test(file)) return 'catering';
+    return 'meals';
+  };
+
   function renderGallery() {
     if (!galleryGrid) return;
-    galleryGrid.innerHTML = galleryPhotos.map((photo, index) =>
-      '<figure style="--reveal-delay:' + ((index % 6) * 45) + 'ms"><button class="gallery-open" type="button" aria-label="View photo: ' + escapeHTML(photo.title) + '" data-full="' + escapeHTML(photo.fullImage || photo.image) + '">' +
+    const ordered = galleryPhotos.slice().sort((a, b) => {
+      const aIndex = galleryPriority.indexOf(galleryFilename(a));
+      const bIndex = galleryPriority.indexOf(galleryFilename(b));
+      return (aIndex < 0 ? 999 : aIndex) - (bIndex < 0 ? 999 : bIndex);
+    });
+    const filtered = ordered.filter(photo => activeGalleryFilter === 'all' || galleryCategory(photo) === activeGalleryFilter);
+    const visible = filtered.slice(0, galleryLimit);
+    galleryGrid.innerHTML = visible.map((photo, index) =>
+      '<figure class="gallery-card gallery-card-' + ((index % 6) + 1) + ' reveal" data-gallery-category="' + galleryCategory(photo) + '" style="--reveal-delay:' + ((index % 6) * 45) + 'ms">' +
+      '<button class="gallery-open" type="button" aria-label="View photo: ' + escapeHTML(photo.title) + '" data-full="' + escapeHTML(photo.fullImage || photo.image) + '">' +
       '<img src="' + escapeHTML(photo.image) + '" alt="' + escapeHTML(photo.alt) + '" loading="lazy" decoding="async"></button>' +
       '<figcaption>' + escapeHTML(photo.title.toUpperCase()) + '</figcaption></figure>'
     ).join('');
     registerRevealTargets(galleryGrid);
+    galleryGrid.querySelectorAll('figure').forEach(el => {
+      if (revealObserver) revealObserver.observe(el);
+      else el.classList.add('visible');
+    });
+    if (galleryCount) {
+      const label = activeGalleryFilter === 'all' ? 'photographs' :
+        activeGalleryFilter === 'meals' ? 'meal and pack photographs' :
+        activeGalleryFilter === 'bakery' ? 'bakery and snack photographs' : 'catering photographs';
+      galleryCount.textContent = 'Showing ' + visible.length + ' of ' + filtered.length + ' ' + label;
+    }
+    if (galleryMore) {
+      galleryMore.hidden = visible.length >= filtered.length;
+      const remaining = filtered.length - visible.length;
+      galleryMore.innerHTML = 'Show more photos <span>↓</span><small>' + remaining + ' more</small>';
+    }
   }
+
+  galleryFilters.forEach(button => button.addEventListener('click', () => {
+    activeGalleryFilter = button.dataset.galleryFilter || 'all';
+    galleryLimit = 12;
+    galleryFilters.forEach(filter => {
+      const active = filter === button;
+      filter.classList.toggle('active', active);
+      filter.setAttribute('aria-pressed', String(active));
+    });
+    renderGallery();
+  }));
+  galleryMore?.addEventListener('click', () => {
+    galleryLimit += 8;
+    renderGallery();
+  });
 
   function openProduct(id) {
     const p = products.find(item => item.id === id);
