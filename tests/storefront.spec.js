@@ -140,7 +140,7 @@ test('food photography replaces the decorative flower feature', async ({ page })
   const feature = page.locator('.flower-photo-wrap');
   await expect(feature).toBeVisible();
   await expect(feature.locator('img')).toHaveAttribute('src', 'assets/previews/IMG_0764.png');
-  await expect(feature.locator('img')).toHaveAttribute('alt', /Dominion Tasty meal/i);
+  await expect(feature.locator('img')).toHaveAttribute('alt', /Nigerian Jollof rice/i);
   await expect.poll(() => feature.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
 });
 
