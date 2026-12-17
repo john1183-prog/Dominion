@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3e9">
+  <meta name="description" content="Explore the full Dominion Tasty menu: Nigerian snacks, small chops, platters, rice bowls, takeaway packs and catering.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dominion Tasty Global Services">
+  <meta property="og:title" content="The Menu | Dominion Tasty">
+  <meta property="og:description" content="Small bites, generous platters and food for every gathering. View the Dominion Tasty menu and prices.">
+  <meta name="twitter:card" content="summary">
+  <title>The Menu | Dominion Tasty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <script defer src="js/menu.js"></script>
+</head>
+<body class="full-menu-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announcement"><span>GOOD FOOD. BEAUTIFUL MOMENTS.</span><span>MADE FOR GATHERING <i aria-hidden="true">✳</i></span></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html#top" aria-label="Dominion Tasty home"><span class="brand-mark">D<span>✳</span></span><span class="brand-name">DOMINION <b>TASTY</b><small>GLOBAL SERVICES</small></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+      <a href="index.html#food">Food catalogue</a>
+      <a href="menu.html" aria-current="page">Menu &amp; prices</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="index.html#services">Catering</a>
+      <a class="nav-cta" href="index.html#contact">Let's talk <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="menu-main">
+    <section class="menu-hero">
+      <div class="menu-hero-copy">
+        <p class="menu-eyebrow"><span></span> THE DOMINION TASTY MENU</p>
+        <h1>Good food.<br><em>Full tables.</em></h1>
+        <p class="menu-hero-intro">From one savoury bite to a table full of food, find the favourites, small chops and generous spreads that make every gathering feel special.</p>
+        <div class="menu-hero-actions">
+          <a class="button button-dark" href="#menu-items">Explore the menu <span>↓</span></a>
+          <a class="menu-hero-link" href="https://wa.me/2349037815325?text=Hello%20Dominion%20Tasty%2C%20I%20would%20like%20to%20make%20a%20menu%20enquiry." target="_blank" rel="noopener">Order on WhatsApp <span>↗</span></a>
+        </div>
+        <div class="menu-hero-foot"><span>SMALL BITES</span><i>✳</i><span>BIG MOMENTS</span><i>✳</i><span>MADE WITH CARE</span></div>
+      </div>
+      <div class="menu-hero-visual" aria-label="Dominion Tasty food photography">
+        <figure class="menu-hero-photo menu-hero-photo-main"><img src="assets/previews/IMG_0764.png" alt="A prepared rice and chicken meal with sides" fetchpriority="high"></figure>
+        <figure class="menu-hero-photo menu-hero-photo-small"><img src="assets/previews/IMG_0999.png" alt="Golden savoury pastries arranged for sharing"></figure>
+        <div class="menu-photo-stamp"><span>FRESHLY<br>PREPARED</span><b>✳</b></div>
+        <span class="menu-visual-caption">A LITTLE SOMETHING FOR EVERY TABLE</span>
+      </div>
+    </section>
+
+    <section class="menu-controls" id="menu-items" aria-label="Find something on the menu">
+      <div class="menu-controls-inner">
+        <div class="menu-filter-wrap">
+          <p class="menu-controls-label">BROWSE BY CRAVING</p>
+          <div class="menu-filters" role="group" aria-label="Filter menu categories">
+            <button class="menu-filter is-active" type="button" data-filter="all" aria-pressed="true">Everything</button>
+            <button class="menu-filter" type="button" data-filter="snacks" aria-pressed="false">Snacks</button>
+            <button class="menu-filter" type="button" data-filter="small-chops" aria-pressed="false">Small chops</button>
+            <button class="menu-filter" type="button" data-filter="rice" aria-pressed="false">Rice &amp; bowls</button>
+            <button class="menu-filter" type="button" data-filter="takeaway" aria-pressed="false">Takeaway packs</button>
+            <button class="menu-filter" type="button" data-filter="extras" aria-pressed="false">Extras</button>
+            <button class="menu-filter" type="button" data-filter="catering" aria-pressed="false">Catering</button>
+          </div>
+        </div>
+        <label class="menu-search">
+          <span class="sr-only">Search menu items</span>
+          <input id="menu-search" type="search" placeholder="Search the menu..." autocomplete="off">
+          <span aria-hidden="true">⌕</span>
+        </label>
+      </div>
+      <p class="menu-result-count" id="menu-result-count" aria-live="polite">Showing the full menu</p>
+    </section>
+
+    <div class="menu-empty" id="menu-empty" hidden>
+      <span>✳</span>
+      <h2>Nothing on this page just yet.</h2>
+      <p>Try another search or choose a different menu category.</p>
+      <button class="menu-reset" type="button" id="menu-reset">Show everything</button>
+    </div>
+
+    <section class="menu-section" id="snacks" data-menu-section="snacks">
+      <div class="menu-section-heading">
+        <div>
+          <p class="section-kicker">01 / LITTLE TREATS</p>
+          <h2>Snacks &amp; <em>bakery.</em></h2>
+          <p class="menu-section-intro">Freshly made savoury bites and sweet favourites, available by the piece or in boxes of five.</p>
+        </div>
+        <img src="assets/previews/IMG_0165.png" alt="Fresh seeded bakery rolls" loading="lazy">
+      </div>
+      <div class="menu-two-panels">
+        <div class="menu-panel">
+          <div class="menu-panel-heading"><div><span>ORDER AS YOU LIKE</span><h3>Single orders</h3></div><small>Per piece</small></div>
+          <div class="menu-list">
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="medium meat pie single savoury pastry">
+              <div class="menu-item-copy"><h4>Medium meat pie</h4><p>Single order</p></div><strong class="menu-price">₦1,000</strong><button class="item-order" type="button" data-order="Medium meat pie">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="big large meat pie single savoury pastry">
+              <div class="menu-item-copy"><h4>Big meat pie</h4><p>Single order</p></div><strong class="menu-price">₦1,500</strong><button class="item-order" type="button" data-order="Big meat pie">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="medium chicken pie">
+              <div class="menu-item-copy"><h4>Medium chicken pie</h4><p>Single order</p></div><strong class="menu-price">₦1,000</strong><button class="item-order" type="button" data-order="Medium chicken pie">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="big chicken pie">
+              <div class="menu-item-copy"><h4>Big chicken pie</h4><p>Single order</p></div><strong class="menu-price">₦1,500</strong><button class="item-order" type="button" data-order="Big chicken pie">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="fish roll">
+              <div class="menu-item-copy"><h4>Fish roll</h4><p>Single order</p></div><strong class="menu-price">₦1,000</strong><button class="item-order" type="button" data-order="Fish roll">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="jam doughnut donut">
+              <div class="menu-item-copy"><h4>Jam doughnut</h4><p>Filled with jam</p></div><strong class="menu-price">₦1,000</strong><button class="item-order" type="button" data-order="Jam doughnut">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="milky doughnut donut filling">
+              <div class="menu-item-copy"><h4>Milky doughnut</h4><p>With filling</p></div><strong class="menu-price">₦1,500</strong><button class="item-order" type="button" data-order="Milky doughnut with filling">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="sausage roll">
+              <div class="menu-item-copy"><h4>Sausage roll</h4><p>Single order</p></div><strong class="menu-price">₦1,000</strong><button class="item-order" type="button" data-order="Sausage roll">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="egg roll">
+              <div class="menu-item-copy"><h4>Egg roll</h4><p>Single order</p></div><strong class="menu-price">₦1,000</strong><button class="item-order" type="button" data-order="Egg roll">Enquire <span>↗</span></button>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-panel">
+          <div class="menu-panel-heading"><div><span>SHARE A LITTLE MORE</span><h3>Snack boxes</h3></div><small>Box of 5</small></div>
+          <div class="menu-list">
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="medium meat pie box of 5 five pieces">
+              <div class="menu-item-copy"><h4>Medium meat pies</h4><p>Box of 5</p></div><strong class="menu-price">₦3,500</strong><button class="item-order" type="button" data-order="Box of 5 medium meat pies">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="big meat pie box of 5 five pieces">
+              <div class="menu-item-copy"><h4>Big meat pies</h4><p>Box of 5</p></div><strong class="menu-price">₦6,500</strong><button class="item-order" type="button" data-order="Box of 5 big meat pies">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="fish roll box of 5 five pieces">
+              <div class="menu-item-copy"><h4>Fish rolls</h4><p>Box of 5</p></div><strong class="menu-price">₦5,000</strong><button class="item-order" type="button" data-order="Box of 5 fish rolls">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="jam doughnut box of 5">
+              <div class="menu-item-copy"><h4>Jam doughnuts</h4><p>Box of 5</p></div><strong class="menu-price">₦5,000</strong><button class="item-order" type="button" data-order="Box of 5 jam doughnuts">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="medium chicken pie box of 5">
+              <div class="menu-item-copy"><h4>Medium chicken pies</h4><p>Box of 5</p></div><strong class="menu-price">₦4,000</strong><button class="item-order" type="button" data-order="Box of 5 medium chicken pies">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="big chicken pie box of 5">
+              <div class="menu-item-copy"><h4>Big chicken pies</h4><p>Box of 5</p></div><strong class="menu-price">₦7,500</strong><button class="item-order" type="button" data-order="Box of 5 big chicken pies">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="sausage roll box of 5">
+              <div class="menu-item-copy"><h4>Sausage rolls</h4><p>Box of 5</p></div><strong class="menu-price">₦5,000</strong><button class="item-order" type="button" data-order="Box of 5 sausage rolls">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="snacks" data-search="egg roll box of 5">
+              <div class="menu-item-copy"><h4>Egg rolls</h4><p>Box of 5</p></div><strong class="menu-price">₦3,500</strong><button class="item-order" type="button" data-order="Box of 5 egg rolls">Enquire <span>↗</span></button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section menu-section-tint" id="small-chops" data-menu-section="small-chops">
+      <div class="menu-section-heading">
+        <div>
+          <p class="section-kicker">02 / MADE FOR SHARING</p>
+          <h2>Small chops, <em>big joy.</em></h2>
+          <p class="menu-section-intro">Build a little spread with single bites, ready-made packs and platters for a crowd.</p>
+        </div>
+        <img src="assets/previews/IMG_0999.png" alt="Golden savoury pastries for a small chops spread" loading="lazy">
+      </div>
+
+      <div class="menu-panel menu-single-chops">
+        <div class="menu-panel-heading"><div><span>ONE MORE BITE</span><h3>Single small chops</h3></div><small>Per piece unless stated</small></div>
+        <div class="menu-list menu-list-columns">
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="puff puff five pieces">
+            <div class="menu-item-copy"><h4>Puff-puff</h4><p>5 pieces</p></div><strong class="menu-price">₦500</strong><button class="item-order" type="button" data-order="Puff-puff, 5 pieces">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="mosa five pieces">
+            <div class="menu-item-copy"><h4>Mosa</h4><p>5 pieces</p></div><strong class="menu-price">₦500</strong><button class="item-order" type="button" data-order="Mosa, 5 pieces">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="vegetable spring roll">
+            <div class="menu-item-copy"><h4>Vegetable spring roll</h4><p>Single order</p></div><strong class="menu-price">₦300</strong><button class="item-order" type="button" data-order="Vegetable spring roll">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="samosa">
+            <div class="menu-item-copy"><h4>Samosa</h4><p>Single order</p></div><strong class="menu-price">₦300</strong><button class="item-order" type="button" data-order="Samosa">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="money bag">
+            <div class="menu-item-copy"><h4>Money bag</h4><p>Single order</p></div><strong class="menu-price">₦800</strong><button class="item-order" type="button" data-order="Money bag">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="shawarma spring roll">
+            <div class="menu-item-copy"><h4>Shawarma spring roll</h4><p>Single order</p></div><strong class="menu-price">₦500</strong><button class="item-order" type="button" data-order="Shawarma spring roll">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="chicken spring roll">
+            <div class="menu-item-copy"><h4>Chicken spring roll</h4><p>Single order</p></div><strong class="menu-price">₦500</strong><button class="item-order" type="button" data-order="Chicken spring roll">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="chicken samosa">
+            <div class="menu-item-copy"><h4>Chicken samosa</h4><p>Single order</p></div><strong class="menu-price">₦500</strong><button class="item-order" type="button" data-order="Chicken samosa">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="peppered beef">
+            <div class="menu-item-copy"><h4>Peppered beef</h4><p>Single order</p></div><strong class="menu-price">₦1,000</strong><button class="item-order" type="button" data-order="Peppered beef">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="bbq chicken barbecue">
+            <div class="menu-item-copy"><h4>BBQ chicken</h4><p>Single order</p></div><strong class="menu-price">₦1,500</strong><button class="item-order" type="button" data-order="BBQ chicken">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="peppered chicken">
+            <div class="menu-item-copy"><h4>Peppered chicken</h4><p>Single order</p></div><strong class="menu-price">₦2,000</strong><button class="item-order" type="button" data-order="Peppered chicken">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="peppered turkey">
+            <div class="menu-item-copy"><h4>Peppered turkey</h4><p>Single order</p></div><strong class="menu-price">₦4,000</strong><button class="item-order" type="button" data-order="Peppered turkey">Enquire <span>↗</span></button>
+          </article>
+        </div>
+      </div>
+
+      <div class="menu-subheading"><div><span>READY-MADE COMBINATIONS</span><h3>Small chops packs</h3></div><p>Neat little combinations for an easy order.</p></div>
+      <div class="menu-package-grid menu-package-grid-four">
+        <article class="menu-package" data-menu-item data-category="small-chops" data-search="classic peppered beef small chops pack spring roll samosa puff puff mosa">
+          <div class="package-label">THE CLASSIC</div><h3>Beef small chops pack</h3><strong class="package-price">₦2,500</strong>
+          <p>1 spring roll · 1 samosa · 3 puff-puff · 3 mosa · 1 peppered beef.</p>
+          <button class="package-order" type="button" data-order="Beef small chops pack, ₦2,500">Enquire about this pack <span>↗</span></button>
+        </article>
+        <article class="menu-package" data-menu-item data-category="small-chops" data-search="bbq chicken small chops pack spring roll samosa puff puff mosa">
+          <div class="package-label">A LITTLE EXTRA</div><h3>BBQ chicken pack</h3><strong class="package-price">₦3,000</strong>
+          <p>1 spring roll · 1 samosa · 3 puff-puff · 3 mosa · 1 BBQ chicken.</p>
+          <button class="package-order" type="button" data-order="BBQ chicken small chops pack, ₦3,000">Enquire about this pack <span>↗</span></button>
+        </article>
+        <article class="menu-package" data-menu-item data-category="small-chops" data-search="peppered chicken money bag small chops pack">
+          <div class="package-label">MORE TO LOVE</div><h3>Chicken &amp; money bag pack</h3><strong class="package-price">₦3,500</strong>
+          <p>1 spring roll · 1 samosa · 3 puff-puff · 3 mosa · 1 peppered chicken · 1 money bag.</p>
+          <button class="package-order" type="button" data-order="Peppered chicken and money bag small chops pack, ₦3,500">Enquire about this pack <span>↗</span></button>
+        </article>
+        <article class="menu-package" data-menu-item data-category="small-chops" data-search="peppered turkey small chops pack">
+          <div class="package-label">THE TURKEY PACK</div><h3>Peppered turkey pack</h3><strong class="package-price">₦4,700</strong>
+          <p>1 spring roll · 1 samosa · 3 puff-puff · 3 mosa · peppered turkey.</p>
+          <button class="package-order" type="button" data-order="Peppered turkey small chops pack, ₦4,700">Enquire about this pack <span>↗</span></button>
+        </article>
+      </div>
+
+      <div class="menu-subheading platter-heading"><div><span>MADE FOR A CROWD</span><h3>Small chops platters</h3></div><p>Choose a platter size and the protein to finish the spread.</p></div>
+      <div class="platter-groups">
+        <div class="platter-group">
+          <div class="platter-group-heading"><span>01</span><div><h4>Platters that feed 5</h4><p>Spring roll ×5 · Samosa ×5 · Puff-puff ×20 · Mosa ×10</p></div></div>
+          <div class="menu-package-grid">
+            <article class="menu-package menu-package-compact" data-menu-item data-category="small-chops" data-search="platter feeds 5 peppered beef">
+              <div class="package-label">FEEDS 5</div><h3>Peppered beef platter</h3><strong class="package-price">₦10,000</strong><p>Includes 5 pieces of peppered beef with the small chops selection above.</p><button class="package-order" type="button" data-order="Small chops platter for 5 with peppered beef, ₦10,000">Enquire about this platter <span>↗</span></button>
+            </article>
+            <article class="menu-package menu-package-compact" data-menu-item data-category="small-chops" data-search="platter feeds 5 bbq chicken">
+              <div class="package-label">FEEDS 5</div><h3>BBQ chicken platter</h3><strong class="package-price">₦15,000</strong><p>Includes 5 pieces of BBQ chicken with the small chops selection above.</p><button class="package-order" type="button" data-order="Small chops platter for 5 with BBQ chicken, ₦15,000">Enquire about this platter <span>↗</span></button>
+            </article>
+            <article class="menu-package menu-package-compact" data-menu-item data-category="small-chops" data-search="platter feeds 5 peppered turkey">
+              <div class="package-label">FEEDS 5</div><h3>Peppered turkey platter</h3><strong class="package-price">₦22,000</strong><p>Includes 5 pieces of peppered turkey with the small chops selection above.</p><button class="package-order" type="button" data-order="Small chops platter for 5 with peppered turkey, ₦22,000">Enquire about this platter <span>↗</span></button>
+            </article>
+          </div>
+        </div>
+        <div class="platter-group">
+          <div class="platter-group-heading"><span>02</span><div><h4>Platters that feed 10</h4><p>Spring roll ×10 · Samosa ×10 · Puff-puff ×30 · Mosa ×20</p></div></div>
+          <div class="menu-package-grid">
+            <article class="menu-package menu-package-compact" data-menu-item data-category="small-chops" data-search="platter feeds 10 peppered beef">
+              <div class="package-label">FEEDS 10</div><h3>Peppered beef platter</h3><strong class="package-price">₦19,000</strong><p>Includes 10 pieces of peppered beef with the small chops selection above.</p><button class="package-order" type="button" data-order="Small chops platter for 10 with peppered beef, ₦19,000">Enquire about this platter <span>↗</span></button>
+            </article>
+            <article class="menu-package menu-package-compact" data-menu-item data-category="small-chops" data-search="platter feeds 10 bbq chicken">
+              <div class="package-label">FEEDS 10</div><h3>BBQ chicken platter</h3><strong class="package-price">₦28,000</strong><p>Includes 10 pieces of BBQ chicken with the small chops selection above.</p><button class="package-order" type="button" data-order="Small chops platter for 10 with BBQ chicken, ₦28,000">Enquire about this platter <span>↗</span></button>
+            </article>
+            <article class="menu-package menu-package-compact" data-menu-item data-category="small-chops" data-search="platter feeds 10 peppered turkey">
+              <div class="package-label">FEEDS 10</div><h3>Peppered turkey platter</h3><strong class="package-price">₦43,000</strong><p>Includes 10 pieces of peppered turkey with the small chops selection above.</p><button class="package-order" type="button" data-order="Small chops platter for 10 with peppered turkey, ₦43,000">Enquire about this platter <span>↗</span></button>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="custom-platter-note">
+        <div><span class="package-label">SPECIAL COMBINATIONS</span><h3>Custom platter options</h3><p>The handwritten menu also lists these mixed-protein platter prices. Confirm the exact combination with the team when ordering.</p></div>
+        <div class="custom-platter-list">
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="custom platter feeds 5 money bag bbq chicken peppered item">
+            <div class="menu-item-copy"><h4>Special mix · feeds 5</h4><p>Money bag ×5 · BBQ chicken ×5 · peppered item ×5 (type to confirm)</p></div><strong class="menu-price">₦21,000</strong><button class="item-order" type="button" data-order="Special small chops platter for 5, ₦21,000. Please confirm the peppered item.">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="peppered turkey platter feeds 5 special">
+            <div class="menu-item-copy"><h4>Peppered turkey option · feeds 5</h4><p>Special platter combination</p></div><strong class="menu-price">₦30,000</strong><button class="item-order" type="button" data-order="Peppered turkey platter option for 5, ₦30,000">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="peppered beef bbq chicken platter feeds 5">
+            <div class="menu-item-copy"><h4>Beef &amp; BBQ chicken mix · feeds 5</h4><p>Peppered beef ×5 · BBQ chicken ×5</p></div><strong class="menu-price">₦32,000</strong><button class="item-order" type="button" data-order="Peppered beef and BBQ chicken platter for 5, ₦32,000">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="custom platter feeds 10 money bag peppered beef bbq chicken">
+            <div class="menu-item-copy"><h4>Special mix · feeds 10</h4><p>Money bag ×10 · peppered beef ×10 · BBQ chicken ×10</p></div><strong class="menu-price">₦40,000</strong><button class="item-order" type="button" data-order="Special small chops platter for 10, ₦40,000">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="peppered turkey platter feeds 10 special">
+            <div class="menu-item-copy"><h4>Peppered turkey option · feeds 10</h4><p>Special platter combination</p></div><strong class="menu-price">₦58,000</strong><button class="item-order" type="button" data-order="Peppered turkey platter option for 10, ₦58,000">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="small-chops" data-search="peppered beef bbq chicken platter feeds 10">
+            <div class="menu-item-copy"><h4>Beef &amp; BBQ chicken mix · feeds 10</h4><p>Peppered beef ×10 · BBQ chicken ×10</p></div><strong class="menu-price">₦63,000</strong><button class="item-order" type="button" data-order="Peppered beef and BBQ chicken platter for 10, ₦63,000">Enquire <span>↗</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="rice" data-menu-section="rice">
+      <div class="menu-section-heading">
+        <div>
+          <p class="section-kicker">03 / THE HEART OF THE TABLE</p>
+          <h2>Rice, bowls <em>&amp; sides.</em></h2>
+          <p class="menu-section-intro">From a generous personal plate to large bowls for a family table or event.</p>
+        </div>
+        <img src="assets/previews/IMG_0707.png" alt="Food being served at a Dominion Tasty catering event" loading="lazy">
+      </div>
+
+      <article class="rice-feature" data-menu-item data-category="rice" data-search="jollof rice meal plate chicken hake fish plantain coleslaw drink water">
+        <div class="rice-feature-photo"><img src="assets/previews/IMG_0764.png" alt="A plated rice and chicken meal" loading="lazy"></div>
+        <div class="rice-feature-copy">
+          <span class="package-label">A FULL PLATE</span>
+          <h3>Jollof rice meal</h3>
+          <p>Jollof rice · 1 chicken · 1 hake fish · plantain · coleslaw</p>
+          <div class="rice-price-options"><div><small>Meal</small><strong>₦10,000</strong></div><div><small>With drink / water</small><strong>₦11,000</strong></div></div>
+          <button class="package-order" type="button" data-order="Jollof rice meal with chicken, hake fish, plantain and coleslaw. ₦10,000 or ₦11,000 with drink/water.">Enquire about this meal <span>↗</span></button>
+        </div>
+      </article>
+
+      <div class="menu-subheading"><div><span>FOOD IN BOWLS</span><h3>Bowls for sharing</h3></div><p>Guest estimates and sizes are shown as written in the menu notes.</p></div>
+      <div class="menu-panel">
+        <div class="menu-list">
+          <article class="menu-row" data-menu-item data-category="rice" data-search="5 litres bowl 7 10 guests">
+            <div class="menu-item-copy"><h4>5-litre bowl</h4><p>Serves approximately 7–10 guests</p></div><strong class="menu-price">₦25,000</strong><button class="item-order" type="button" data-order="5-litre food bowl for 7–10 guests, ₦25,000">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="rice" data-search="5 litres bowl 5 peppered beef">
+            <div class="menu-item-copy"><h4>5-litre bowl with 5 peppered beef</h4><p>Protein option</p></div><strong class="menu-price">₦30,000</strong><button class="item-order" type="button" data-order="5-litre bowl with 5 peppered beef, ₦30,000">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="rice" data-search="5 litres bowl 10 peppered beef">
+            <div class="menu-item-copy"><h4>5-litre bowl with 10 peppered beef</h4><p>Protein option</p></div><strong class="menu-price">₦35,000</strong><button class="item-order" type="button" data-order="5-litre bowl with 10 peppered beef, ₦35,000">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="rice" data-search="5 litres bowl 5 chicken">
+            <div class="menu-item-copy"><h4>5-litre bowl with 5 chicken</h4><p>Protein option</p></div><strong class="menu-price">₦40,000</strong><button class="item-order" type="button" data-order="5-litre bowl with 5 chicken, ₦40,000">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="rice" data-search="5 litres bowl medium turkey">
+            <div class="menu-item-copy"><h4>5-litre bowl with medium turkey</h4><p>Protein option</p></div><strong class="menu-price">₦45,000</strong><button class="item-order" type="button" data-order="5-litre bowl with medium turkey, ₦45,000">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="rice" data-search="5 litres 15 18 guests bowl">
+            <div class="menu-item-copy"><h4>5-litre bowl</h4><p>Serves approximately 15–18 guests, as listed</p></div><strong class="menu-price">₦48,000</strong><button class="item-order" type="button" data-order="5-litre food bowl listed for 15–18 guests, ₦48,000. Please confirm serving size.">Enquire <span>↗</span></button>
+          </article>
+          <article class="menu-row" data-menu-item data-category="rice" data-search="15 litres 20 25 guests bowl">
+            <div class="menu-item-copy"><h4>15-litre bowl</h4><p>Serves approximately 20–25 guests</p></div><strong class="menu-price">₦73,000</strong><button class="item-order" type="button" data-order="15-litre food bowl for 20–25 guests, ₦73,000">Enquire <span>↗</span></button>
+          </article>
+        </div>
+      </div>
+
+      <div class="menu-subheading"><div><span>RICE &amp; ACCOMPANIMENTS</span><h3>More for the table</h3></div><p>Large-quantity options for shared meals and events.</p></div>
+      <div class="menu-package-grid menu-package-grid-three">
+        <article class="menu-package" data-menu-item data-category="rice" data-search="fried rice 5 litres">
+          <div class="package-label">FRIED RICE</div><h3>5 litres</h3><strong class="package-price">₦30,000</strong><button class="package-order" type="button" data-order="5 litres fried rice, ₦30,000">Enquire <span>↗</span></button>
+        </article>
+        <article class="menu-package" data-menu-item data-category="rice" data-search="fried rice 10 litres">
+          <div class="package-label">FRIED RICE</div><h3>10 litres</h3><strong class="package-price">₦58,000</strong><button class="package-order" type="button" data-order="10 litres fried rice, ₦58,000">Enquire <span>↗</span></button>
+        </article>
+        <article class="menu-package" data-menu-item data-category="rice" data-search="fried rice 15 litres">
+          <div class="package-label">FRIED RICE</div><h3>15 litres</h3><strong class="package-price">₦85,000</strong><button class="package-order" type="button" data-order="15 litres fried rice, ₦85,000">Enquire <span>↗</span></button>
+        </article>
+        <article class="menu-package" data-menu-item data-category="rice" data-search="special rice 5 litres">
+          <div class="package-label">SPECIAL RICE</div><h3>5 litres</h3><strong class="package-price">₦65,000</strong><p>The exact rice variety is unclear in the handwritten note; please confirm when ordering.</p><button class="package-order" type="button" data-order="5 litres special rice, ₦65,000. Please confirm the rice variety.">Enquire <span>↗</span></button>
+        </article>
+        <article class="menu-package" data-menu-item data-category="rice" data-search="salad 5 litres">
+          <div class="package-label">SALAD</div><h3>5 litres</h3><strong class="package-price">₦20,000</strong><button class="package-order" type="button" data-order="5 litres salad, ₦20,000">Enquire <span>↗</span></button>
+        </article>
+        <article class="menu-package" data-menu-item data-category="rice" data-search="moi moi 10 pieces">
+          <div class="package-label">MOI-MOI</div><h3>10 pieces</h3><strong class="package-price">₦10,000</strong><button class="package-order" type="button" data-order="10 pieces of Moi-Moi, ₦10,000">Enquire <span>↗</span></button>
+        </article>
+        <article class="menu-package" data-menu-item data-category="rice" data-search="plantain 1 litre">
+          <div class="package-label">PLANTAIN</div><h3>1 litre</h3><strong class="package-price">₦5,000</strong><button class="package-order" type="button" data-order="1 litre plantain, ₦5,000">Enquire <span>↗</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="menu-section menu-section-tint" id="takeaway" data-menu-section="takeaway">
+      <div class="menu-section-heading">
+        <div>
+          <p class="section-kicker">04 / READY WHEN YOU ARE</p>
+          <h2>Takeaway <em>packs.</em></h2>
+          <p class="menu-section-intro">Individual food packs with a generous helping of the good stuff. Add a drink to complete the pack.</p>
+        </div>
+        <img src="assets/previews/IMG_0768.png" alt="Rows of individual takeaway meal packs" loading="lazy">
+      </div>
+      <div class="menu-package-grid menu-package-grid-four takeaway-grid">
+        <article class="menu-package" data-menu-item data-category="takeaway" data-search="regular takeaway pack jollof rice peppered beef plantain pet drink">
+          <div class="package-label">REGULAR PACK</div><h3>Jollof &amp; peppered beef</h3>
+          <p>Jollof rice · peppered beef · plantain</p>
+          <div class="takeaway-price"><div><small>Pack</small><strong>₦3,200</strong></div><div><small>With PET drink</small><strong>₦3,500</strong></div></div>
+          <button class="package-order" type="button" data-order="Regular takeaway pack: jollof rice, peppered beef and plantain. ₦3,200 or ₦3,500 with PET drink.">Enquire about this pack <span>↗</span></button>
+        </article>
+        <article class="menu-package" data-menu-item data-category="takeaway" data-search="regular takeaway pack jollof rice chicken plantain pet drink">
+          <div class="package-label">REGULAR PACK</div><h3>Jollof &amp; chicken</h3>
+          <p>Jollof rice · 1 chicken · plantain</p>
+          <div class="takeaway-price"><div><small>Pack</small><strong>₦4,500</strong></div><div><small>With PET drink</small><strong>₦5,000</strong></div></div>
+          <button class="package-order" type="button" data-order="Regular takeaway pack: jollof rice, 1 chicken and plantain. ₦4,500 or ₦5,000 with PET drink.">Enquire about this pack <span>↗</span></button>
+        </article>
+        <article class="menu-package" data-menu-item data-category="takeaway" data-search="regular takeaway pack jollof rice turkey plantain pet drink">
+          <div class="package-label">REGULAR PACK</div><h3>Jollof &amp; turkey</h3>
+          <p>Jollof rice · 1 turkey · plantain</p>
+          <div class="takeaway-price"><div><small>Pack</small><strong>₦5,500</strong></div><div><small>With PET drink</small><strong>₦6,000</strong></div></div>
+          <button class="package-order" type="button" data-order="Regular takeaway pack: jollof rice, 1 turkey and plantain. ₦5,500 or ₦6,000 with PET drink.">Enquire about this pack <span>↗</span></button>
+        </article>
+        <article class="menu-package menu-package-premium" data-menu-item data-category="takeaway" data-search="premium pack jollof rice chicken hake fish plantain drink water">
+          <div class="package-label">THE PREMIUM PACK</div><h3>A little bit of everything</h3>
+          <p>Jollof rice · 1 chicken · 1 hake fish · plantain</p>
+          <div class="takeaway-price"><div><small>Pack</small><strong>₦9,000</strong></div><div><small>With drink / water</small><strong>₦10,000</strong></div></div>
+          <button class="package-order" type="button" data-order="Premium takeaway pack: jollof rice, 1 chicken, 1 hake fish and plantain. ₦9,000 or ₦10,000 with drink/water.">Enquire about this pack <span>↗</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="menu-section" id="extras" data-menu-section="extras">
+      <div class="menu-section-heading">
+        <div>
+          <p class="section-kicker">05 / THE LITTLE EXTRAS</p>
+          <h2>Make room for <em>more.</em></h2>
+          <p class="menu-section-intro">Add a little something to your order or build a menu around the occasion.</p>
+        </div>
+        <img src="assets/previews/IMG_0509.png" alt="Seasoned roasted chicken pieces" loading="lazy">
+      </div>
+      <div class="menu-two-panels">
+        <div class="menu-panel">
+          <div class="menu-panel-heading"><div><span>ADD TO YOUR ORDER</span><h3>Extras</h3></div><small>As listed</small></div>
+          <div class="menu-list">
+            <article class="menu-row" data-menu-item data-category="extras" data-search="plantain extra">
+              <div class="menu-item-copy"><h4>Plantain</h4><p>Extra serving</p></div><strong class="menu-price">₦500</strong><button class="item-order" type="button" data-order="Extra plantain, ₦500">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="extras" data-search="coleslaw extra">
+              <div class="menu-item-copy"><h4>Coleslaw</h4><p>Extra serving</p></div><strong class="menu-price">₦1,000</strong><button class="item-order" type="button" data-order="Extra coleslaw, ₦1,000">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="extras" data-search="scoop jollof rice extra">
+              <div class="menu-item-copy"><h4>Scoop of jollof rice</h4><p>Extra serving</p></div><strong class="menu-price">₦1,000</strong><button class="item-order" type="button" data-order="Extra scoop of jollof rice, ₦1,000">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="extras" data-search="turkey extra">
+              <div class="menu-item-copy"><h4>Turkey</h4><p>Extra protein</p></div><strong class="menu-price">₦4,000</strong><button class="item-order" type="button" data-order="Extra turkey, ₦4,000">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="extras" data-search="chicken extra">
+              <div class="menu-item-copy"><h4>Chicken</h4><p>Extra protein</p></div><strong class="menu-price">₦3,000</strong><button class="item-order" type="button" data-order="Extra chicken, ₦3,000">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="extras" data-search="hake fish extra">
+              <div class="menu-item-copy"><h4>Hake fish</h4><p>Extra protein</p></div><strong class="menu-price">₦2,500</strong><button class="item-order" type="button" data-order="Extra hake fish, ₦2,500">Enquire <span>↗</span></button>
+            </article>
+            <article class="menu-row" data-menu-item data-category="extras" data-search="peppered beef extra">
+              <div class="menu-item-copy"><h4>Peppered beef</h4><p>Extra protein</p></div><strong class="menu-price">₦1,000</strong><button class="item-order" type="button" data-order="Extra peppered beef, ₦1,000">Enquire <span>↗</span></button>
+            </article>
+          </div>
+        </div>
+        <div class="menu-custom-panel" data-menu-item data-category="extras" data-search="drinks treat boxes customized platters rice packs raw small chops vendor">
+          <span class="package-label">MADE TO ORDER</span>
+          <h3>Something a little more personal?</h3>
+          <p>Ask the team about the extra options listed in the menu notes. These are prepared to fit your order or occasion.</p>
+          <ul>
+            <li>Drinks</li>
+            <li>Treat boxes</li>
+            <li>Customised platters</li>
+            <li>Rice in packs</li>
+            <li>Small chops platters and packs</li>
+            <li>Raw small chops for food vendors</li>
+          </ul>
+          <p class="custom-price-note">Prices for these made-to-order options are shared on enquiry.</p>
+          <a class="button button-dark" href="https://wa.me/2349037815325?text=Hello%20Dominion%20Tasty%2C%20I%20would%20like%20to%20ask%20about%20custom%20orders%20and%20raw%20small%20chops." target="_blank" rel="noopener">Ask about custom orders <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-service-band" id="catering" data-menu-section="catering">
+      <div class="menu-service-art"><img src="assets/previews/IMG_0981.png" alt="Dominion Tasty team member preparing a catering order" loading="lazy"></div>
+      <div class="menu-service-copy" data-menu-item data-category="catering" data-search="event catering weddings corporate groups 10 1000 guests short notice vendors">
+        <p class="section-kicker">06 / FOR THE BIG MOMENTS</p>
+        <h2>Feeding a crowd?<br><em>We've got a table for that.</em></h2>
+        <p>Dominion Tasty takes catering enquiries for gatherings from 10 to 1,000 guests, including short-notice requests. Tell us the date, guest count and what you have in mind.</p>
+        <div class="service-hours"><span>MONDAY – SUNDAY</span><strong>8:00 AM – 5:00 PM</strong></div>
+        <a class="button button-cream" href="https://wa.me/2349037815325?text=Hello%20Dominion%20Tasty%2C%20I%20would%20like%20to%20discuss%20catering%20for%20an%20event." target="_blank" rel="noopener">Discuss your event <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="menu-order-cta">
+      <span class="cta-flower" aria-hidden="true">✳</span>
+      <p class="section-kicker">A GOOD ORDER STARTS WITH A HELLO</p>
+      <h2>Found your favourites?<br><em>Let's get them to your table.</em></h2>
+      <p>Send the team the items, quantities and date you have in mind. They'll confirm availability, final pricing, packaging and collection or delivery details.</p>
+      <a class="button button-cream" href="https://wa.me/2349037815325?text=Hello%20Dominion%20Tasty%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener">Start a WhatsApp order <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="index.html#top"><span class="brand-mark">D<span>✳</span></span><span class="brand-name">DOMINION <b>TASTY</b><small>GLOBAL SERVICES</small></span></a>
+    <p>Food for the moments that matter.</p>
+    <div class="menu-footer-links">
+      <a href="index.html#food">Food catalogue <span>↗</span></a>
+      <a href="index.html#gallery">Gallery <span>↗</span></a>
+      <a href="https://www.instagram.com/dominion_tastyglobalservices/" target="_blank" rel="noopener">Instagram <span>↗</span></a>
+      <a href="mailto:dominiontastyglobalservices@gmail.com">Email <span>↗</span></a>
+    </div>
+    <p class="menu-footer-note">Prices are shown in Nigerian naira (₦). Please confirm availability and final order totals with the team. Packaging is charged separately: ₦1,000 per box; confirm the current pouch fee when ordering.</p>
+    <div class="footer-bottom"><span>© <span id="year"></span> Dominion Tasty Global Services</span><a href="#top">BACK TO THE TOP ↑</a><span>MADE FOR GATHERING</span></div>
+  </footer>
+</body>
+</html>
