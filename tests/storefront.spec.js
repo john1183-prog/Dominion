@@ -139,8 +139,8 @@ test('food photography replaces the decorative flower feature', async ({ page })
   await page.goto('/');
   const feature = page.locator('.flower-photo-wrap');
   await expect(feature).toBeVisible();
-  await expect(feature.locator('img')).toHaveAttribute('src', /images\.unsplash\.com\/photo-1638436684761-7e59f8a9072f/);
-  await expect(feature.locator('img')).toHaveAttribute('alt', /Nigerian Jollof rice/i);
+  await expect(feature.locator('img')).toHaveAttribute('data-stock-src', /pexels\.com\/photo\/jollof-rice-and-chicken-meal-in-abuja-cafe-setting-37538487/);
+  await expect(feature.locator('img')).toHaveAttribute('alt', /Jollof rice and chicken platter/i);
   await expect.poll(() => feature.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
 });
 
