@@ -135,14 +135,13 @@ test('mobile navigation opens and closes after choosing a section', async ({ pag
   await expect(page.getByRole('button', { name: 'Open navigation' })).toBeFocused();
 });
 
-test('decorative flower stem remains behind the petals and centre', async ({ page }) => {
+test('food photography replaces the decorative flower feature', async ({ page }) => {
   await page.goto('/');
-  const stemLayer = Number(await page.locator('.flower-stem').evaluate(el => getComputedStyle(el).zIndex));
-  const petalLayers = await page.locator('.petal').evaluateAll(els => els.map(el => Number(getComputedStyle(el).zIndex)));
-  const centreLayer = Number(await page.locator('.flower-core').evaluate(el => getComputedStyle(el).zIndex));
-  expect(petalLayers.length).toBeGreaterThan(0);
-  expect(stemLayer).toBeLessThan(Math.min(...petalLayers));
-  expect(centreLayer).toBeGreaterThan(Math.max(...petalLayers));
+  const feature = page.locator('.flower-photo-wrap');
+  await expect(feature).toBeVisible();
+  await expect(feature.locator('img')).toHaveAttribute('src', 'assets/previews/IMG_0764.png');
+  await expect(feature.locator('img')).toHaveAttribute('alt', /Dominion Tasty meal/i);
+  await expect.poll(() => feature.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
 });
 
 test('reduced motion and key controls remain accessible', async ({ page }) => {
@@ -210,11 +209,10 @@ test('food-led motion is present, intentional and removed for reduced-motion vis
   expect(await heroImage.evaluate(el => getComputedStyle(el).animationName)).toBe('food-arrive');
   expect(await page.locator('.image-stamp').evaluate(el => getComputedStyle(el).animationName)).toBe('stamp-arrive');
 
-  const flower = page.locator('.flower-art');
-  await flower.scrollIntoViewIfNeeded();
-  await expect(flower).toHaveClass(/visible/);
-  expect(await flower.locator('.p1').evaluate(el => getComputedStyle(el).animationName)).toBe('petal-open');
-  expect(await flower.locator('.flower-stem').evaluate(el => getComputedStyle(el).animationName)).toBe('stem-grow');
+  const foodFeature = page.locator('.flower-photo-wrap');
+  await foodFeature.scrollIntoViewIfNeeded();
+  await expect(foodFeature).toHaveClass(/visible/);
+  expect(await foodFeature.locator('img').evaluate(el => getComputedStyle(el).animationName)).toBe('food-arrive');
 
   const cardImage = page.locator('.product-card .product-image').first();
   await cardImage.hover();
