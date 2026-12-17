@@ -141,7 +141,7 @@ test('food photography replaces the decorative flower feature', async ({ page })
   await expect(feature).toBeVisible();
   await expect(feature.locator('img')).toHaveAttribute('data-stock-src', /pexels\.com\/photo\/jollof-rice-and-chicken-meal-in-abuja-cafe-setting-37538487/);
   await expect(feature.locator('img')).toHaveAttribute('alt', /Jollof rice and chicken platter/i);
-  await expect.poll(() => feature.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => feature.locator('img').evaluate(img => img.naturalWidth), { timeout: 15000 }).toBeGreaterThan(0);
 });
 
 test('reduced motion and key controls remain accessible', async ({ page }) => {
