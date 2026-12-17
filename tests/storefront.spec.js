@@ -62,7 +62,7 @@ test('category filters and search narrow the food catalogue', async ({ page }) =
   await expect(page.locator('#product-grid .product-card')).toHaveCount(1);
   await expect(page.locator('#product-grid')).toContainText('Seeded bread rolls');
   await page.locator('#menu-search').fill('');
-  await page.getByRole('button', { name: 'Catering', exact: true }).click();
+  await page.locator('.filter-button[data-filter="catering"]').click();
   await expect(page.locator('#product-grid .product-card')).toHaveCount(2);
 });
 
