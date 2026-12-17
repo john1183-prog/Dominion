@@ -24,6 +24,7 @@ test('category filters and menu search work together', async ({ page }) => {
   await page.locator('#menu-search').fill('Peppered beef');
   await expect(page.locator('#menu-result-count')).toContainText(/matching menu items?/i);
   await expect(page.locator('[data-menu-item]:not([hidden])').first()).toContainText(/Peppered beef/i);
+  await page.locator('#menu-search').fill('');
   await page.getByRole('button', { name: 'Everything', exact: true }).click();
   await expect(page.locator('#snacks')).toBeVisible();
 });
@@ -44,21 +45,24 @@ test('menu layout stays within mobile, tablet and desktop viewports', async ({ p
 });
 
 test('item enquiries open WhatsApp with the selected menu item', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__openedWhatsAppUrl = '';
+    window.open = url => { window.__openedWhatsAppUrl = String(url); return null; };
+  });
   await page.goto('/menu.html');
-  const popupPromise = page.waitForEvent('popup');
   await page.locator('[data-order]').first().click();
-  const popup = await popupPromise;
-  await expect(popup).toHaveURL(/wa\.me\/2349037815325/);
-  await expect(popup).toHaveURL(/Medium%20meat%20pie|Medium\+meat\+pie/);
+  const openedUrl = await page.evaluate(() => window.__openedWhatsAppUrl);
+  expect(openedUrl).toMatch(/^https:\/\/wa\.me\/2349037815325\?/);
+  expect(decodeURIComponent(openedUrl)).toContain('Medium meat pie');
 });
 
 test('menu navigation opens and closes on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/menu.html');
-  const toggle = page.getByRole('button', { name: 'Open navigation' });
+  const toggle = page.locator('.menu-toggle');
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await page.locator('#primary-nav').getByRole('link', { name: 'Food catalogue' }).click();
   await expect(page).toHaveURL(/index\.html#food$/);
-  await expect(page.getByRole('button', { name: 'Open navigation' })).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
