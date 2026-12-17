@@ -94,6 +94,10 @@ test('catering enquiry builds a WhatsApp message without submitting a payment', 
 
 test('all catalogue and gallery photographs load from repository assets', async ({ page }) => {
   await page.goto('/');
+  while (await page.locator('#gallery-more').isVisible()) {
+    await page.locator('#gallery-more').click();
+  }
+  await expect(page.locator('#gallery .gallery-open')).toHaveCount(43);
   await page.evaluate(async () => {
     const images = [...document.images];
     images.forEach(img => { img.loading = 'eager'; });
@@ -104,10 +108,6 @@ test('all catalogue and gallery photographs load from repository assets', async 
   );
   expect(broken).toEqual([]);
   await expect(page.locator('#product-grid .product-card')).toHaveCount(12);
-  while (await page.locator('#gallery-more').isVisible()) {
-    await page.locator('#gallery-more').click();
-  }
-  await expect(page.locator('#gallery .gallery-open')).toHaveCount(43);
 });
 
 test('service rows are real links to useful menu destinations', async ({ page }) => {
