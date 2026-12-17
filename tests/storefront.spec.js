@@ -215,7 +215,7 @@ test('food-led motion is present, intentional and removed for reduced-motion vis
   const foodFeature = page.locator('.flower-photo-wrap');
   await foodFeature.scrollIntoViewIfNeeded();
   await expect(foodFeature).toHaveClass(/visible/);
-  expect(await foodFeature.locator('img').evaluate(el => getComputedStyle(el).animationName)).toBe('food-arrive');
+  expect(await foodFeature.locator('.flower-photo-fallback').evaluate(el => getComputedStyle(el).animationName)).toBe('food-arrive');
 
   const cardImage = page.locator('.product-card .product-image').first();
   await cardImage.hover();
