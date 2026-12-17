@@ -104,6 +104,33 @@ test('all catalogue and gallery photographs load from repository assets', async 
   );
   expect(broken).toEqual([]);
   await expect(page.locator('#product-grid .product-card')).toHaveCount(12);
+  while (await page.locator('#gallery-more').isVisible()) {
+    await page.locator('#gallery-more').click();
+  }
+  await expect(page.locator('#gallery .gallery-open')).toHaveCount(43);
+});
+
+test('service rows are real links to useful menu destinations', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.service-row')).toHaveCount(4);
+  await expect(page.getByRole('link', { name: /Everyday food menu and rice bowls/i })).toHaveAttribute('href', 'menu.html#rice');
+  await expect(page.getByRole('link', { name: /Celebration and wedding catering/i })).toHaveAttribute('href', 'menu.html#catering');
+  await expect(page.getByRole('link', { name: /Corporate and group catering/i })).toHaveAttribute('href', 'menu.html#catering');
+  await expect(page.getByRole('link', { name: /Bakery, snacks and savoury bites/i })).toHaveAttribute('href', 'menu.html#snacks');
+});
+
+test('gallery categories filter photos and progressively reveal the full collection', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#gallery .gallery-open')).toHaveCount(12);
+  await page.getByRole('button', { name: 'Bakery & snacks' }).click();
+  await expect(page.locator('#gallery .gallery-open')).toHaveCount(12);
+  await expect(page.locator('#gallery-count')).toContainText('bakery and snack photographs');
+  await expect(page.locator('#gallery-grid figure').first()).toHaveAttribute('data-gallery-category', 'bakery');
+  while (await page.locator('#gallery-more').isVisible()) await page.locator('#gallery-more').click();
+  await expect(page.locator('#gallery .gallery-open')).toHaveCount(24);
+  await page.getByRole('button', { name: 'All photos' }).click();
+  await expect(page.locator('#gallery .gallery-open')).toHaveCount(12);
+  while (await page.locator('#gallery-more').isVisible()) await page.locator('#gallery-more').click();
   await expect(page.locator('#gallery .gallery-open')).toHaveCount(43);
 });
 
