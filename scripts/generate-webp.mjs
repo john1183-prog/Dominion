@@ -2,6 +2,7 @@ import { readdir, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
+// Keep source previews unchanged; lossless outputs are stored separately.
 const sourceDir = 'assets/previews';
 const outputDir = 'assets/webp';
 await mkdir(outputDir, { recursive: true });
