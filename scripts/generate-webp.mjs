@@ -2,7 +2,7 @@ import { readdir, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-// Keep source previews unchanged; lossless outputs are stored separately.
+// Preserve every source preview; write pixel-identical lossless WebP copies.
 const sourceDir = 'assets/previews';
 const outputDir = 'assets/webp';
 await mkdir(outputDir, { recursive: true });
@@ -14,6 +14,6 @@ for (const file of files) {
   await sharp(input, { failOn: 'none' })
     .webp({ lossless: true, effort: 6 })
     .toFile(output);
-  console.log(\`Created lossless preview: \${output}\`);
+  console.log('Created lossless preview: ' + output);
 }
-console.log(\`Generated \${files.length} lossless WebP previews.\`);
+console.log('Generated ' + files.length + ' lossless WebP previews.');
