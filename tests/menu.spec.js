@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('full menu presents all main categories and the handwritten price list', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/menu.html');
-  await expect(page).toHaveTitle(/Menu & Prices \?\| Dominion Tasty/i);
+  await expect(page).toHaveTitle(/Menu & Prices \| Dominion Tasty/i);
   await expect(page.getByRole('heading', { name: /Snacks & bakery/i })).toBeVisible();
   await expect(page.getByRole('heading', { name: /Small chops, big joy/i })).toBeVisible();
   await expect(page.getByRole('heading', { name: /Rice, bowls & sides/i })).toBeVisible();
